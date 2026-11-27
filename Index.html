@@ -83,14 +83,43 @@
   </div>
 
   <script>
-    const message = document.getElementById("message");
-    const loginButton = document.getElementById("loginButton");
+    const SUPABASE_URL = "https://dhedchrbvlvmaxlpasti.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_TEz_vbyY4cNn-_Vi9fwwEw_O19QAjwI";
 
-    loginButton.addEventListener("click", async () => {
-      message.textContent = "سنقوم بتوصيل قاعدة البيانات في الخطوة التالية.";
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+loginButton.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    message.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور";
+    return;
+  }
+
+  loginButton.disabled = true;
+  message.textContent = "جاري تسجيل الدخول...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
     });
 
-    message.textContent = "مرحباً بك في BarberBook";
-  </script>
-</body>
-</html>
+    if (error) throw error;
+
+    message.textContent = "تم تسجيل الدخول بنجاح!";
+  } catch (error) {
+    message.textContent = "خطأ: " + error.message;
+  } finally {
+    loginButton.disabled = false;
+  }
+});
+
+message.textContent = "مرحباً بك في BarberBook";
