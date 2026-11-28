@@ -436,18 +436,24 @@ function showScreen(id) {
         document.getElementById(screenId).style.display = "none";
     });
 
+    function showScreen(id) {
+    screenIds.forEach(screenId => {
+        document.getElementById(screenId).style.display = "none";
+    });
+
     loginSection.classList.add("hidden");
     forgotSection.classList.add("hidden");
     newPasswordSection.classList.add("hidden");
 
     const screen = document.getElementById(id);
 
+    screen.classList.remove("hidden");
     screen.style.display = "flex";
 
     if (message) {
         message.textContent = "";
     }
-}
+    }
 
 
 // FIRST LAUNCH
