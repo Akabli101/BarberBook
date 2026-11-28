@@ -181,6 +181,11 @@ button:disabled {
     background: transparent;
     border: 1px solid #D4AF37;
     color: #D4AF37;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 .dashboard-card {
@@ -565,7 +570,10 @@ document.getElementById("createAccountBtn").addEventListener("click", async () =
         message.textContent = "كلمتا المرور غير متطابقتين";
         return;
     }
-
+if (!navigator.onLine) {
+    message.textContent = "لا يوجد اتصال بالإنترنت. يرجى الاتصال بالإنترنت للمتابعة.";
+    return;
+}
     button.disabled = true;
     message.textContent = "جاري إنشاء الحساب...";
 
@@ -626,12 +634,17 @@ document.getElementById("loginButton").addEventListener("click", async () => {
     const button = document.getElementById("loginButton");
 
     if (!email || !password) {
-        message.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور";
-        return;
-    }
+    message.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور";
+    return;
+}
 
-    button.disabled = true;
-    message.textContent = "جاري تسجيل الدخول...";
+if (!navigator.onLine) {
+    message.textContent = "لا يوجد اتصال بالإنترنت. يرجى الاتصال بالإنترنت للمتابعة.";
+    return;
+}
+
+button.disabled = true;
+message.textContent = "جاري تسجيل الدخول...";
 
     try {
 
@@ -805,18 +818,15 @@ document.getElementById("profileBtn").addEventListener("click", async () => {
     const mode = localStorage.getItem("barberbook_mode");
 
     if (mode === "offline") {
-        alert("أنت تستخدم BarberBook بدون إنترنت.");
+        showScreen("accountChoiceScreen");
         return;
     }
 
     const shouldLogout = confirm("هل تريد تسجيل الخروج؟");
 
     if (shouldLogout) {
-
         await supabaseClient.auth.signOut();
-
         localStorage.removeItem("barberbook_mode");
-
         showScreen("accountChoiceScreen");
     }
 });
