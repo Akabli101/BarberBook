@@ -96,16 +96,13 @@ button:disabled {
 }
 
 #message {
-    position: fixed;
-    bottom: 15px;
-    left: 15px;
-    right: 15px;
-    z-index: 10001;
-    color: #D4AF37;
-    text-align: center;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
+position: static;
+margin-top: 8px;
+width: 100%;
+color: #ff3333;
+text-align: center;
+line-height: 1.5;
+overflow-wrap: anywhere;
 
 /* MAIN SCREENS */
 
@@ -381,17 +378,19 @@ button:disabled {
                     type="password"
                     placeholder="Password"
                     style="padding-right:45px;">
-
                 <button type="button"
-                    id="togglePassword"
-                    style="position:absolute;right:8px;top:5%;transform:translateY(-50%);width:32px;height:32px;padding:0;background:transparent;border:none;">
-                    👁
+    id="togglePassword"
+    style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;background:transparent;border:none;display:flex;align-items:center;justify-content:center;">
+    👁
                 </button>
+                
             </div>
 
             <button id="loginButton">
                 تسجيل الدخول
             </button>
+
+            <div id="message" aria-live="polite"></div>
 
             <span class="link" id="forgotLink">
                 نسيت كلمة المرور؟
@@ -435,9 +434,6 @@ button:disabled {
 
     </div>
 </div>
-
-
-<div id="message" aria-live="polite"></div>
 
 
 <script>
