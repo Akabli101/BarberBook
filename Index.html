@@ -902,11 +902,453 @@ document.getElementById("profileBtn").addEventListener("click", async function()
 // Handle password recovery links from Supabase
 supabaseClient.auth.onAuthStateChange((event) => {
     if (event === "PASSWORD_RECOVERY") {
+<script>
+const SUPABASE_URL = "https://dhedchrbvlvmaxlpasti.supabase.co";
+const SUPABASE_KEY = "sb_publishable_TEz_vbyY4cNn-_Vi9fwwEw_O19QAjwI";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// App screens
+const screenIds = [
+    "welcomeScreen",
+    "modeScreen",
+    "accountChoiceScreen",
+    "signUpScreen",
+    "dashboardScreen"
+];
+
+// Authentication sections
+const authSectionIds = [
+    "loginSection",
+    "forgotSection",
+    "newPasswordSection"
+];
+
+let currentView = null;
+let viewStack = [];
+
+// Display a screen
+function renderView(id) {
+    screenIds.forEach(screenId => {
+        const element = document.getElementById(screenId);
+        if (element) element.style.display = "none";
+    });
+
+    const authContainer = document.getElementById("authContainer");
+
+    if (authContainer) {
+        authContainer.classList.add("hidden");
+    }
+
+    authSectionIds.forEach(sectionId => {
+        const element = document.getElementById(sectionId);
+        if (element) element.classList.add("hidden");
+    });
+
+    const message = document.getElementById("message");
+
+    if (message) {
+        message.textContent = "";
+    }
+
+    if (screenIds.includes(id)) {
+        const element = document.getElementById(id);
+        if (element) element.style.display = "flex";
+    } else if (authSectionIds.includes(id)) {
+        if (authContainer) authContainer.classList.remove("hidden");
+
+        const element = document.getElementById(id);
+        if (element) element.classList.remove("hidden");
+    }
+
+    currentView = id;
+}
+
+// Navigate to another screen
+function navigateTo(id) {
+    if (!id || id === currentView) return;
+
+    if (currentView) {
+        viewStack.push(currentView);
+    }
+
+    renderView(id);
+
+    history.pushState(
+        { barberBook: true, screen: id },
+        "",
+        "#" + id
+    );
+}
+
+// Replace the current screen
+function replaceView(id) {
+    viewStack = [];
+    renderView(id);
+
+    history.replaceState(
+        { barberBook: true, screen: id },
+        "",
+        "#" + id
+    );
+}
+
+// Back button
+function goBack(fallback = "welcomeScreen") {
+    if (viewStack.length > 0) {
+        history.back();
+    } else {
+        replaceView(fallback);
+    }
+}
+
+// Android and browser Back button support
+window.addEventListener("popstate", function(event) {
+    if (viewStack.length > 0) {
+        viewStack.pop();
+    }
+
+    if (event.state && event.state.barberBook) {
+        renderView(event.state.screen);
+    } else {
+        renderView(
+            viewStack.length > 0
+                ? viewStack[viewStack.length - 1]
+                : "welcomeScreen"
+        );
+    }
+});
+
+// Welcome screen
+document.getElementById("getStartedBtn").addEventListener("click", function() {
+    navigateTo("modeScreen");
+});
+
+// Mode selection
+document.getElementById("offlineBtn").addEventListener("click", function() {
+    localStorage.setItem("barberbook_mode", "offline");
+    replaceView("dashboardScreen");
+});
+
+document.getElementById("onlineBtn").addEventListener("click", function() {
+    localStorage.setItem("barberbook_mode", "online");
+    navigateTo("accountChoiceScreen");
+});
+
+// Account choice
+document.getElementById("signUpChoiceBtn").addEventListener("click", function() {
+    navigateTo("signUpScreen");
+});
+
+document.getElementById("logInChoiceBtn").addEventListener("click", function() {
+    navigateTo("loginSection");
+});
+
+// Back buttons
+document.getElementById("backToModeBtn").addEventListener("click", function() {
+    goBack("modeScreen");
+});
+
+document.getElementById("backToAccountBtn").addEventListener("click", function() {
+    goBack("accountChoiceScreen");
+});
+
+document.getElementById("backFromLoginBtn").addEventListener("click", function() {
+    goBack("accountChoiceScreen");
+});
+
+document.getElementById("backFromForgotBtn").addEventListener("click", function() {
+    goBack("loginSection");
+});
+
+document.getElementById("backToLogin").addEventListener("click", function(event) {
+    event.preventDefault();
+    goBack("loginSection");
+});
+
+// Display login message
+function showMessage(text, color = "#ff6b6b") {
+    const message = document.getElementById("message");
+
+    if (message) {
+        message.textContent = text;
+        message.style.color = color;
+    }
+}
+
+// Create account
+document.getElementById("createAccountBtn").addEventListener("click", async function() {
+    const name = document.getElementById("signUpUsername").value.trim();
+    const email = document.getElementById("signUpEmail").value.trim();
+    const password = document.getElementById("signUpPassword").value;
+    const confirmPassword = document.getElementById("signUpConfirmPassword").value;
+
+    if (!name || !email || !password || !confirmPassword) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must contain at least 6 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+    }
+
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Creating account...";
+
+    try {
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    display_name: name
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        if (data.session && data.user) {
+            const { error: profileError } = await supabaseClient
+                .from("barbers")
+                .insert({
+                    id: data.user.id,
+                    display_name: name,
+                    email: email
+                });
+
+            if (profileError) {
+                console.error("Profile creation error:", profileError);
+            }
+
+            localStorage.setItem("barberbook_mode", "online");
+            replaceView("dashboardScreen");
+        } else {
+            alert("Account created! Please check your email to confirm your account.");
+            navigateTo("loginSection");
+        }
+
+    } catch (error) {
+        alert(error.message || "Could not create account.");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Create Account";
+    }
+});
+
+// Login
+document.getElementById("loginButton").addEventListener("click", async function() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+        showMessage("Please enter your email and password.");
+        return;
+    }
+
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Logging in...";
+
+    try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) throw error;
+
+        if (data.user) {
+            const { data: profile, error: profileError } = await supabaseClient
+                .from("barbers")
+                .select("id")
+                .eq("id", data.user.id)
+                .maybeSingle();
+
+            if (profileError) {
+                console.error("Profile lookup error:", profileError);
+            }
+
+            if (!profile) {
+                const displayName =
+                    data.user.user_metadata?.display_name ||
+                    email.split("@")[0];
+
+                const { error: insertError } = await supabaseClient
+                    .from("barbers")
+                    .insert({
+                        id: data.user.id,
+                        display_name: displayName,
+                        email: email
+                    });
+
+                if (insertError) {
+                    console.error("Profile creation error:", insertError);
+                }
+            }
+
+            localStorage.setItem("barberbook_mode", "online");
+            replaceView("dashboardScreen");
+        }
+
+    } catch (error) {
+        showMessage(error.message || "Login failed.");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Log In";
+    }
+});
+
+// Show / hide password
+document.getElementById("togglePassword").addEventListener("click", function() {
+    const passwordInput = document.getElementById("password");
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        this.textContent = "🙈";
+    } else {
+        passwordInput.type = "password";
+        this.textContent = "👁";
+    }
+});
+
+// Forgot password
+document.getElementById("forgotLink").addEventListener("click", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+
+    document.getElementById("resetEmail").value = email;
+
+    navigateTo("forgotSection");
+});
+
+// Send password reset email
+document.getElementById("sendResetButton").addEventListener("click", async function() {
+    const email = document.getElementById("resetEmail").value.trim();
+
+    if (!email) {
+        alert("Please enter your email address.");
+        return;
+    }
+
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    try {
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin
+        });
+
+        if (error) throw error;
+
+        alert("Password reset email sent. Please check your inbox.");
+        goBack("loginSection");
+
+    } catch (error) {
+        alert(error.message || "Could not send reset email.");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Send Reset Email";
+    }
+});
+
+// Save new password
+document.getElementById("savePasswordButton").addEventListener("click", async function() {
+    const password = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!password || !confirmPassword) {
+        alert("Please fill in both password fields.");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must contain at least 6 characters.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+    }
+
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+        const { error } = await supabaseClient.auth.updateUser({
+            password: password
+        });
+
+        if (error) throw error;
+
+        alert("Your password has been updated successfully.");
+
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmPassword").value = "";
+
+        replaceView("loginSection");
+
+    } catch (error) {
+        alert(error.message || "Could not update password.");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Save Password";
+    }
+});
+
+// Profile button
+document.getElementById("profileBtn").addEventListener("click", async function() {
+    const mode = localStorage.getItem("barberbook_mode");
+
+    if (mode === "offline") {
+        navigateTo("accountChoiceScreen");
+        return;
+    }
+
+    const { data } = await supabaseClient.auth.getSession();
+
+    if (!data.session) {
+        navigateTo("accountChoiceScreen");
+        return;
+    }
+
+    if (!confirm("Do you want to log out?")) return;
+
+    try {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) throw error;
+
+        localStorage.removeItem("barberbook_mode");
+        replaceView("accountChoiceScreen");
+
+    } catch (error) {
+        alert(error.message || "Could not log out.");
+    }
+});
+
+// Password recovery
+supabaseClient.auth.onAuthStateChange((event) => {
+    if (event === "PASSWORD_RECOVERY") {
         navigateTo("newPasswordSection");
     }
 });
 
-// Start the app
+// Initialize app
 async function initializeApp() {
     const savedMode = localStorage.getItem("barberbook_mode");
 
@@ -934,7 +1376,6 @@ async function initializeApp() {
 }
 
 initializeApp();
-
 </script>
 </body>
 </html> 
