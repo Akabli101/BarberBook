@@ -410,9 +410,13 @@ overflow-wrap: anywhere;
             <input id="resetEmail" type="email" placeholder="Email">
 
             <button id="sendResetButton">
-                إرسال رابط الاستعادة
+              إرسال رابط الاستعادة
             </button>
-
+            
+<button id="backFromForgotBtn" class="secondary-btn">
+    BACK — رجوع
+</button>
+            
             <span class="link" id="backToLogin">
                 العودة إلى تسجيل الدخول
             </span>
@@ -475,6 +479,9 @@ const screenIds = [
 // SCREEN NAVIGATION
 
 function showScreen(id) {
+let currentScreen = null;
+
+function showScreen(id, fromPopState = false) {
 
     screenIds.forEach(screenId => {
         document.getElementById(screenId).style.display = "none";
@@ -499,8 +506,25 @@ function showScreen(id) {
     }
 
     message.textContent = "";
-}
 
+    if (!fromPopState) {
+
+        if (!history.state || history.state.barberBook !== true) {
+            history.replaceState(
+                { barberBook: true, screen: id },
+                ""
+            );
+
+        } else if (currentScreen !== id) {
+            history.pushState(
+                { barberBook: true, screen: id },
+                ""
+            );
+        }
+    }
+
+    currentScreen = id;
+}
 
 // WELCOME
 
@@ -534,13 +558,21 @@ document.getElementById("logInChoiceBtn").addEventListener("click", () => {
 });
 
 document.getElementById("backToAccountBtn").addEventListener("click", () => {
-    showScreen("accountChoiceScreen");
+    history.back();
+});
+
+document.getElementById("backFromLoginBtn").addEventListener("click", () => {
+    history.back();
+});
+
+document.getElementById("backFromForgotBtn").addEventListener("click", () => {
+    history.back();
 });
 
 document.getElementById("backToModeBtn").addEventListener("click", () => {
-    showScreen("modeScreen");
+    history.back();
 });
-
+    
 // CREATE ACCOUNT
 
 document.getElementById("createAccountBtn").addEventListener("click", async () => {
@@ -724,7 +756,7 @@ document.getElementById("forgotLink").addEventListener("click", () => {
 // BACK TO LOGIN
 
 document.getElementById("backToLogin").addEventListener("click", () => {
-    showScreen("loginSection");
+    history.back();
 });
 
 
@@ -881,6 +913,26 @@ async function initializeApp() {
         showScreen("welcomeScreen");
     }
 }
+
+    window.addEventListener("popstate", (event) => {
+
+    if (event.state && event.state.barberBook === true) {
+
+        showScreen(event.state.screen, true);
+
+    } else {
+
+        const safeScreen = currentScreen || "welcomeScreen";
+
+        history.pushState(
+            { barberBook: true, screen: safeScreen },
+            ""
+        );
+
+        showScreen(safeScreen, true);
+    }
+
+});
 
 initializeApp();
 
