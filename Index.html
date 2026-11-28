@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -84,6 +83,7 @@ button {
 
 button:disabled {
     opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .link {
@@ -96,13 +96,13 @@ button:disabled {
 }
 
 #message {
-position: static;
-margin-top: 8px;
-width: 100%;
-color: #ff3333;
-text-align: center;
-line-height: 1.5;
-overflow-wrap: anywhere;
+    position: static;
+    margin-top: 8px;
+    width: 100%;
+    color: #ff5555;
+    text-align: center;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 /* MAIN SCREENS */
@@ -183,7 +183,6 @@ overflow-wrap: anywhere;
     align-items: center;
     justify-content: center;
     padding: 0;
-    box-sizing: border-box;
 }
 
 .dashboard-card {
@@ -195,7 +194,8 @@ overflow-wrap: anywhere;
     margin: 12px 0;
 }
 
-.dashboard-card h3 {
+.dashboard-card h3,
+.app-screen h3 {
     color: #D4AF37;
 }
 
@@ -225,6 +225,37 @@ overflow-wrap: anywhere;
     color: white;
     font-size: 14px;
 }
+
+/* PASSWORD VISIBILITY */
+
+.password-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrap input {
+    padding-right: 48px;
+}
+
+#togglePassword {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-back {
+    width: 100%;
+    margin-top: 10px;
+}
 </style>
 </head>
 
@@ -237,7 +268,6 @@ overflow-wrap: anywhere;
     <p>إدارة مواعيدك بسهولة واحترافية</p>
     <button id="getStartedBtn">GET STARTED — ابدأ</button>
 </div>
-
 
 <!-- ONLINE / OFFLINE SCREEN -->
 
@@ -254,13 +284,12 @@ overflow-wrap: anywhere;
     </button>
 </div>
 
-
 <!-- ACCOUNT CHOICE SCREEN -->
 
 <div id="accountChoiceScreen" class="app-screen">
     <h2>Your Account</h2>
     <p>اختر طريقة الدخول</p>
-    
+
     <button id="signUpChoiceBtn">
         SIGN UP — إنشاء حساب
     </button>
@@ -269,12 +298,10 @@ overflow-wrap: anywhere;
         LOG IN — تسجيل الدخول
     </button>
 
-        <button id="backToModeBtn" class="secondary-btn">
-    BACK — رجوع
-        </button>
-    
+    <button id="backToModeBtn" class="secondary-btn">
+        BACK — رجوع
+    </button>
 </div>
-
 
 <!-- SIGN UP SCREEN -->
 
@@ -308,7 +335,6 @@ overflow-wrap: anywhere;
         BACK — رجوع
     </button>
 </div>
-
 
 <!-- DASHBOARD SCREEN -->
 
@@ -353,10 +379,9 @@ overflow-wrap: anywhere;
 
 </div>
 
+<!-- LOGIN AND PASSWORD RECOVERY -->
 
-<!-- ORIGINAL LOGIN AND PASSWORD RECOVERY -->
-
-<div class="container" id="authContainer">
+<div class="container hidden" id="authContainer">
 
     <div class="logo">BarberBook</div>
 
@@ -366,7 +391,7 @@ overflow-wrap: anywhere;
 
     <div class="card">
 
-        <section id="loginSection">
+        <section id="loginSection" class="hidden">
             <h2>تسجيل الدخول</h2>
 
             <label for="email">البريد الإلكتروني</label>
@@ -374,34 +399,30 @@ overflow-wrap: anywhere;
 
             <label for="password">كلمة المرور</label>
 
-            <div style="position:relative;">
+            <div class="password-wrap">
                 <input id="password"
                     type="password"
-                    placeholder="Password"
-                    style="padding-right:45px;">
-                <button type="button"
-    id="togglePassword"
-    style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;background:transparent;border:none;display:flex;align-items:center;justify-content:center;">
-    👁
+                    placeholder="Password">
+
+                <button type="button" id="togglePassword">
+                    👁
                 </button>
-                
             </div>
 
             <button id="loginButton">
-    تسجيل الدخول
-</button>
+                تسجيل الدخول
+            </button>
 
-<button id="backFromLoginBtn" class="secondary-btn">
-    BACK — رجوع
-</button>
+            <button id="backFromLoginBtn" class="secondary-btn auth-back">
+                BACK — رجوع
+            </button>
 
-<div id="message" aria-live="polite"></div>
+            <div id="message" aria-live="polite"></div>
 
-<span class="link" id="forgotLink">
-    نسيت كلمة المرور؟
-</span>
+            <span class="link" id="forgotLink">
+                نسيت كلمة المرور؟
+            </span>
         </section>
-
 
         <section id="forgotSection" class="hidden">
             <h2>استعادة كلمة المرور</h2>
@@ -410,18 +431,17 @@ overflow-wrap: anywhere;
             <input id="resetEmail" type="email" placeholder="Email">
 
             <button id="sendResetButton">
-              إرسال رابط الاستعادة
+                إرسال رابط الاستعادة
             </button>
-            
-<button id="backFromForgotBtn" class="secondary-btn">
-    BACK — رجوع
-</button>
-            
+
+            <button id="backFromForgotBtn" class="secondary-btn auth-back">
+                BACK — رجوع
+            </button>
+
             <span class="link" id="backToLogin">
                 العودة إلى تسجيل الدخول
             </span>
         </section>
-
 
         <section id="newPasswordSection" class="hidden">
             <h2>إنشاء كلمة مرور جديدة</h2>
@@ -443,12 +463,7 @@ overflow-wrap: anywhere;
 
     </div>
 </div>
-
-
 <script>
-
-// SUPABASE CONNECTION
-
 const SUPABASE_URL = "https://dhedchrbvlvmaxlpasti.supabase.co";
 const SUPABASE_KEY = "sb_publishable_TEz_vbyY4cNn-_Vi9fwwEw_O19QAjwI";
 
@@ -457,166 +472,199 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_KEY
 );
 
-
-// ELEMENTS
-
-const message = document.getElementById("message");
-const authContainer = document.getElementById("authContainer");
-
-const loginSection = document.getElementById("loginSection");
-const forgotSection = document.getElementById("forgotSection");
-const newPasswordSection = document.getElementById("newPasswordSection");
-
+// Main screens
 const screenIds = [
     "welcomeScreen",
     "modeScreen",
     "accountChoiceScreen",
-    "signUpScreen",
     "dashboardScreen"
 ];
 
+// Authentication sections
+const authSectionIds = [
+    "signUpSection",
+    "loginSection",
+    "forgotSection",
+    "newPasswordSection"
+];
 
-// SCREEN NAVIGATION
+let currentView = null;
+let viewStack = [];
 
-let currentScreen = null;
-
-function showScreen(id, fromPopState = false) {
-
+// Show one screen or authentication section
+function renderView(id) {
     screenIds.forEach(screenId => {
-        document.getElementById(screenId).style.display = "none";
+        const screen = document.getElementById(screenId);
+        if (screen) screen.style.display = "none";
     });
 
-    loginSection.classList.add("hidden");
-    forgotSection.classList.add("hidden");
-    newPasswordSection.classList.add("hidden");
+    const authContainer = document.getElementById("authContainer");
 
-    authContainer.style.display = "none";
+    if (authContainer) {
+        authContainer.classList.add("hidden");
+    }
 
-    const screen = document.getElementById(id);
+    authSectionIds.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        if (section) section.classList.add("hidden");
+    });
 
-    if (screen) {
+    const message = document.getElementById("message");
+    if (message) {
+        message.textContent = "";
+        message.style.color = "#ff6b6b";
+    }
 
-        if (screenIds.includes(id)) {
+    if (screenIds.includes(id)) {
+        const screen = document.getElementById(id);
+
+        if (screen) {
             screen.style.display = "flex";
-        } else {
-            authContainer.style.display = "block";
-            screen.classList.remove("hidden");
+        }
+    } else if (authSectionIds.includes(id)) {
+        if (authContainer) {
+            authContainer.classList.remove("hidden");
+        }
+
+        const section = document.getElementById(id);
+
+        if (section) {
+            section.classList.remove("hidden");
         }
     }
 
-    message.textContent = "";
+    currentView = id;
+}
 
-    if (!fromPopState) {
+// Navigate forward
+function navigateTo(id) {
+    if (!id || id === currentView) return;
 
-        if (!history.state || history.state.barberBook !== true) {
-            history.replaceState(
-                { barberBook: true, screen: id },
-                ""
-            );
-
-        } else if (currentScreen !== id) {
-            history.pushState(
-                { barberBook: true, screen: id },
-                ""
-            );
-        }
+    if (currentView) {
+        viewStack.push(currentView);
     }
 
-    currentScreen = id;
-        }
+    renderView(id);
 
-// WELCOME
+    history.pushState(
+        { barberBook: true, screen: id },
+        "",
+        "#" + id
+    );
+}
 
-document.getElementById("getStartedBtn").addEventListener("click", () => {
-    showScreen("modeScreen");
+// Replace current screen without adding another history entry
+function replaceView(id) {
+    viewStack = [];
+    renderView(id);
+
+    history.replaceState(
+        { barberBook: true, screen: id },
+        "",
+        "#" + id
+    );
+}
+
+// Go back using browser history
+function goBack() {
+    if (viewStack.length > 0) {
+        history.back();
+    } else {
+        replaceView("welcomeScreen");
+    }
+}
+
+// Handle Android and browser Back buttons
+window.addEventListener("popstate", function(event) {
+    if (viewStack.length > 0) {
+        viewStack.pop();
+    }
+
+    if (event.state && event.state.barberBook) {
+        renderView(event.state.screen);
+    } else if (viewStack.length > 0) {
+        renderView(viewStack[viewStack.length - 1]);
+    } else {
+        renderView("welcomeScreen");
+    }
 });
 
-
-// ONLINE / OFFLINE
-
-document.getElementById("onlineBtn").addEventListener("click", () => {
-    showScreen("accountChoiceScreen");
+// Navigation buttons
+document.getElementById("getStartedBtn").addEventListener("click", function() {
+    navigateTo("modeScreen");
 });
 
-document.getElementById("offlineBtn").addEventListener("click", () => {
-
+document.getElementById("offlineBtn").addEventListener("click", function() {
     localStorage.setItem("barberbook_mode", "offline");
-
-    showScreen("dashboardScreen");
+    replaceView("dashboardScreen");
 });
 
-
-// ACCOUNT CHOICES
-
-document.getElementById("signUpChoiceBtn").addEventListener("click", () => {
-    showScreen("signUpScreen");
+document.getElementById("onlineBtn").addEventListener("click", function() {
+    localStorage.setItem("barberbook_mode", "online");
+    navigateTo("accountChoiceScreen");
 });
 
-document.getElementById("logInChoiceBtn").addEventListener("click", () => {
-    showScreen("loginSection");
+document.getElementById("signInBtn").addEventListener("click", function() {
+    navigateTo("loginSection");
 });
 
-document.getElementById("backToAccountBtn").addEventListener("click", () => {
-    history.back();
+document.getElementById("signUpBtn").addEventListener("click", function() {
+    navigateTo("signUpSection");
 });
 
-document.getElementById("backFromLoginBtn").addEventListener("click", () => {
-    showScreen("accountChoiceScreen");
-});
+document.getElementById("backToModeBtn").addEventListener("click", goBack);
+document.getElementById("backToAccountBtn").addEventListener("click", goBack);
+document.getElementById("backToLoginBtn").addEventListener("click", goBack);
 
-document.getElementById("backFromForgotBtn").addEventListener("click", () => {
-    history.back();
-});
 
-document.getElementById("backToModeBtn").addEventListener("click", () => {
-    history.back();
-});
-    
-// CREATE ACCOUNT
+// Show messages
+function showMessage(text, color = "#ff6b6b") {
+    const message = document.getElementById("message");
 
-document.getElementById("createAccountBtn").addEventListener("click", async () => {
+    if (message) {
+        message.textContent = text;
+        message.style.color = color;
+    }
+}
 
-    const username = document.getElementById("signUpUsername").value.trim();
+// Sign up
+document.getElementById("signUpSubmitBtn").addEventListener("click", async function() {
+    const name = document.getElementById("signUpName").value.trim();
     const email = document.getElementById("signUpEmail").value.trim();
     const password = document.getElementById("signUpPassword").value;
-    const confirmation = document.getElementById("signUpConfirmPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
-    const button = document.getElementById("createAccountBtn");
-
-    if (username.length < 4 || username.length > 20) {
-        message.textContent = "اسم المستخدم يجب أن يكون بين 4 و20 حرفاً";
+    if (!name || !email || !password || !confirmPassword) {
+        showMessage("Please fill in all fields.");
         return;
     }
 
-    if (!email || !password) {
-        message.textContent = "يرجى ملء جميع الحقول";
+    if (name.length < 2) {
+        showMessage("Name must contain at least 2 characters.");
         return;
     }
 
     if (password.length < 6) {
-        message.textContent = "كلمة المرور يجب أن تكون 6 أحرف على الأقل";
+        showMessage("Password must contain at least 6 characters.");
         return;
     }
 
-    if (password !== confirmation) {
-        message.textContent = "كلمتا المرور غير متطابقتين";
+    if (password !== confirmPassword) {
+        showMessage("Passwords do not match.");
         return;
     }
-if (!navigator.onLine) {
-    message.textContent = "لا يوجد اتصال بالإنترنت. يرجى الاتصال بالإنترنت للمتابعة.";
-    return;
-}
+
+    const button = this;
     button.disabled = true;
-    message.textContent = "جاري إنشاء الحساب...";
+    button.textContent = "Creating account...";
 
     try {
-
         const { data, error } = await supabaseClient.auth.signUp({
-            email,
-            password,
+            email: email,
+            password: password,
             options: {
                 data: {
-                    display_name: username
+                    display_name: name
                 }
             }
         });
@@ -624,318 +672,269 @@ if (!navigator.onLine) {
         if (error) throw error;
 
         if (data.session && data.user) {
-
             const { error: profileError } = await supabaseClient
                 .from("barbers")
                 .insert({
                     id: data.user.id,
-                    display_name: username,
+                    display_name: name,
                     email: email
                 });
 
-            if (profileError) throw profileError;
+            if (profileError) {
+                console.error("Profile creation error:", profileError);
+            }
 
             localStorage.setItem("barberbook_mode", "online");
-
-            showScreen("dashboardScreen");
-
+            replaceView("dashboardScreen");
         } else {
-
-            message.textContent =
-                "تم إنشاء الحساب! تحقق من بريدك الإلكتروني لتأكيد حسابك، ثم سجّل الدخول.";
+            showMessage(
+                "Account created! Please check your email to confirm your account.",
+                "#d4af37"
+            );
         }
 
     } catch (error) {
-
-        message.textContent = "خطأ: " + error.message;
-
+        showMessage(error.message || "Could not create account.");
     } finally {
-
         button.disabled = false;
+        button.textContent = "Create Account";
     }
 });
 
-
-// LOGIN
-
-document.getElementById("loginButton").addEventListener("click", async () => {
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    const button = document.getElementById("loginButton");
+// Login
+document.getElementById("loginBtn").addEventListener("click", async function() {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
     if (!email || !password) {
-    message.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور";
-    return;
-}
+        showMessage("Please enter your email and password.");
+        return;
+    }
 
-if (!navigator.onLine) {
-    message.textContent = "لا يوجد اتصال بالإنترنت. يرجى الاتصال بالإنترنت للمتابعة.";
-    return;
-}
-
-button.disabled = true;
-message.textContent = "جاري تسجيل الدخول...";
+    const button = this;
+    button.disabled = true;
+    button.textContent = "Logging in...";
 
     try {
-
         const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email,
-            password
+            email: email,
+            password: password
         });
 
         if (error) throw error;
 
-        const { data: profile, error: profileReadError } = await supabaseClient
-            .from("barbers")
-            .select("id")
-            .eq("id", data.user.id)
-            .maybeSingle();
-
-        if (profileReadError) throw profileReadError;
-
-        if (!profile) {
-
-            const username =
-                data.user.user_metadata?.display_name ||
-                email.split("@")[0];
-
-            const { error: profileInsertError } = await supabaseClient
+        if (data.user) {
+            const { data: profile, error: profileError } = await supabaseClient
                 .from("barbers")
-                .insert({
-                    id: data.user.id,
-                    display_name: username,
-                    email: email
-                });
+                .select("id")
+                .eq("id", data.user.id)
+                .maybeSingle();
 
-            if (profileInsertError) throw profileInsertError;
+            if (profileError) {
+                console.error("Profile lookup error:", profileError);
+            }
+
+            if (!profile) {
+                const displayName =
+                    data.user.user_metadata?.display_name ||
+                    email.split("@")[0];
+
+                const { error: insertError } = await supabaseClient
+                    .from("barbers")
+                    .insert({
+                        id: data.user.id,
+                        display_name: displayName,
+                        email: email
+                    });
+
+                if (insertError) {
+                    console.error("Profile creation error:", insertError);
+                }
+            }
+
+            localStorage.setItem("barberbook_mode", "online");
+            replaceView("dashboardScreen");
         }
 
-        localStorage.setItem("barberbook_mode", "online");
-
-        showScreen("dashboardScreen");
-
     } catch (error) {
-
-        message.textContent = "خطأ: " + error.message;
-
+        showMessage(error.message || "Login failed.");
     } finally {
-
         button.disabled = false;
+        button.textContent = "Log In";
+    }
+});
+   // Password visibility toggle
+document.getElementById("togglePassword").addEventListener("click", function() {
+    const passwordInput = document.getElementById("loginPassword");
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        this.textContent = "🙈";
+    } else {
+        passwordInput.type = "password";
+        this.textContent = "👁";
     }
 });
 
+// Forgot password
+document.getElementById("forgotLink").addEventListener("click", function(event) {
+    event.preventDefault();
 
-// PASSWORD VISIBILITY
+    const email = document.getElementById("loginEmail").value.trim();
 
-document.getElementById("togglePassword").addEventListener("click", function () {
+    if (email) {
+        document.getElementById("resetEmail").value = email;
+    }
 
-    const passwordInput = document.getElementById("password");
-
-    const isHidden = passwordInput.type === "password";
-
-    passwordInput.type = isHidden ? "text" : "password";
-
-    this.textContent = isHidden ? "🙈" : "👁";
+    navigateTo("forgotSection");
 });
 
-
-// FORGOT PASSWORD
-
-document.getElementById("forgotLink").addEventListener("click", () => {
-
-    document.getElementById("resetEmail").value =
-        document.getElementById("email").value.trim();
-
-    showScreen("forgotSection");
-});
-
-
-// BACK TO LOGIN
-
-document.getElementById("backToLogin").addEventListener("click", () => {
-    history.back();
-});
-
-
-// SEND PASSWORD RESET
-
-document.getElementById("sendResetButton").addEventListener("click", async () => {
-
+// Send password reset email
+document.getElementById("sendResetBtn").addEventListener("click", async function() {
     const email = document.getElementById("resetEmail").value.trim();
 
-    const button = document.getElementById("sendResetButton");
-
     if (!email) {
-        message.textContent = "يرجى إدخال البريد الإلكتروني";
+        alert("Please enter your email address.");
         return;
     }
 
+    const button = this;
     button.disabled = true;
-    message.textContent = "جاري إرسال رابط الاستعادة...";
+    button.textContent = "Sending...";
 
     try {
-
         const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
             redirectTo: window.location.origin
         });
 
         if (error) throw error;
 
-        message.textContent = "تم إرسال رابط الاستعادة. تحقق من بريدك الإلكتروني.";
+        alert("Password reset email sent. Please check your inbox.");
+        goBack();
 
     } catch (error) {
-
-        message.textContent = "خطأ: " + error.message;
-
+        alert(error.message || "Could not send reset email.");
     } finally {
-
         button.disabled = false;
+        button.textContent = "Send Reset Email";
     }
 });
 
-
-// SAVE NEW PASSWORD
-
-document.getElementById("savePasswordButton").addEventListener("click", async () => {
-
+// Save new password
+document.getElementById("saveNewPasswordBtn").addEventListener("click", async function() {
     const password = document.getElementById("newPassword").value;
-    const confirmation = document.getElementById("confirmPassword").value;
+    const confirmPassword = document.getElementById("confirmNewPassword").value;
 
-    const button = document.getElementById("savePasswordButton");
+    if (!password || !confirmPassword) {
+        alert("Please fill in both password fields.");
+        return;
+    }
 
     if (password.length < 6) {
-        message.textContent = "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل";
+        alert("Password must contain at least 6 characters.");
         return;
     }
 
-    if (password !== confirmation) {
-        message.textContent = "كلمتا المرور غير متطابقتين";
+    if (password !== confirmPassword) {
+        alert("Passwords do not match.");
         return;
     }
 
+    const button = this;
     button.disabled = true;
-    message.textContent = "جاري حفظ كلمة المرور...";
+    button.textContent = "Saving...";
 
     try {
-
         const { error } = await supabaseClient.auth.updateUser({
-            password
+            password: password
         });
 
         if (error) throw error;
 
-        document.getElementById("password").value = "";
+        alert("Your password has been updated successfully.");
 
-        showScreen("loginSection");
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmNewPassword").value = "";
 
-        message.textContent = "تم تغيير كلمة المرور بنجاح! يمكنك تسجيل الدخول الآن.";
+        replaceView("loginSection");
 
     } catch (error) {
-
-        message.textContent = "خطأ: " + error.message;
-
+        alert(error.message || "Could not update password.");
     } finally {
-
         button.disabled = false;
+        button.textContent = "Save New Password";
     }
 });
 
-
-// PROFILE BUTTON
-
-document.getElementById("profileBtn").addEventListener("click", async () => {
-
+// Profile / logout
+document.getElementById("profileBtn").addEventListener("click", async function() {
     const mode = localStorage.getItem("barberbook_mode");
 
     if (mode === "offline") {
-        showScreen("accountChoiceScreen");
+        navigateTo("accountChoiceScreen");
         return;
     }
 
-    const shouldLogout = confirm("هل تريد تسجيل الخروج؟");
+    const { data } = await supabaseClient.auth.getSession();
 
-    if (shouldLogout) {
-        await supabaseClient.auth.signOut();
+    if (!data.session) {
+        navigateTo("accountChoiceScreen");
+        return;
+    }
+
+    const shouldLogout = confirm("Do you want to log out?");
+
+    if (!shouldLogout) return;
+
+    try {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) throw error;
+
         localStorage.removeItem("barberbook_mode");
-        showScreen("accountChoiceScreen");
+        replaceView("accountChoiceScreen");
+
+    } catch (error) {
+        alert(error.message || "Could not log out.");
     }
 });
 
-
-// PASSWORD RECOVERY EVENT
-
+// Handle password recovery links from Supabase
 supabaseClient.auth.onAuthStateChange((event) => {
-
     if (event === "PASSWORD_RECOVERY") {
-
-        showScreen("newPasswordSection");
-
-        message.textContent = "أدخل كلمة المرور الجديدة.";
+        navigateTo("newPasswordSection");
     }
 });
 
-
-// RESTORE APP STATE
-
+// Start the app
 async function initializeApp() {
-
     const savedMode = localStorage.getItem("barberbook_mode");
 
     if (savedMode === "offline") {
-        showScreen("dashboardScreen");
+        replaceView("dashboardScreen");
         return;
     }
 
     try {
-
         const { data, error } = await supabaseClient.auth.getSession();
 
         if (error) throw error;
 
         if (data.session) {
-
             localStorage.setItem("barberbook_mode", "online");
-
-            showScreen("dashboardScreen");
-
+            replaceView("dashboardScreen");
         } else {
-
-            showScreen("welcomeScreen");
+            replaceView("welcomeScreen");
         }
 
     } catch (error) {
-
         console.error("Initialization error:", error);
-
-        showScreen("welcomeScreen");
+        replaceView("welcomeScreen");
     }
 }
-
-    window.addEventListener("popstate", (event) => {
-
-    if (event.state && event.state.barberBook === true) {
-
-        showScreen(event.state.screen, true);
-
-    } else {
-
-        const safeScreen = currentScreen || "welcomeScreen";
-
-        history.pushState(
-            { barberBook: true, screen: safeScreen },
-            ""
-        );
-
-        showScreen(safeScreen, true);
-    }
-
-});
 
 initializeApp();
 
 </script>
-
 </body>
-  </html>
+</html> 
