@@ -258,6 +258,10 @@ button:disabled {
     <h2>Your Account</h2>
     <p>اختر طريقة الدخول</p>
 
+    <button id="backToModeBtn" class="secondary-btn">
+    BACK — رجوع
+    </button>
+    
     <button id="signUpChoiceBtn">
         SIGN UP — إنشاء حساب
     </button>
@@ -526,6 +530,9 @@ document.getElementById("backToAccountBtn").addEventListener("click", () => {
     showScreen("accountChoiceScreen");
 });
 
+document.getElementById("backToModeBtn").addEventListener("click", () => {
+    showScreen("modeScreen");
+});
 
 // CREATE ACCOUNT
 
