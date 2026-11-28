@@ -18,6 +18,84 @@
       font-family: Arial, sans-serif;
     }
 
+    <!-- WELCOME SCREEN -->
+<div id="welcomeScreen" class="welcome-screen">
+    <h1>BarberBook</h1>
+    <p>إدارة مواعيدك بسهولة واحترافية</p>
+    <button id="getStartedBtn">GET STARTED — ابدأ</button>
+</div>
+
+<!-- ONLINE / OFFLINE SCREEN -->
+<div id="modeScreen" class="app-screen hidden">
+    <h2>Welcome to BarberBook</h2>
+    <p>كيف تريد استخدام التطبيق؟</p>
+    <button id="onlineBtn">ONLINE — متصل بالإنترنت</button>
+    <button id="offlineBtn" class="secondary-btn">OFFLINE — بدون إنترنت</button>
+</div>
+
+<!-- ACCOUNT CHOICE SCREEN -->
+<div id="accountChoiceScreen" class="app-screen hidden">
+    <h2>Your Account</h2>
+    <p>اختر طريقة الدخول</p>
+    <button id="signUpChoiceBtn">SIGN UP — إنشاء حساب</button>
+    <button id="logInChoiceBtn" class="secondary-btn">LOG IN — تسجيل الدخول</button>
+</div>
+
+<!-- SIGN UP SCREEN -->
+<div id="signUpScreen" class="app-screen hidden">
+    <h2>Create Account</h2>
+    <p>إنشاء حساب جديد</p>
+
+    <input id="signUpUsername" type="text"
+        placeholder="Username — اسم المستخدم"
+        minlength="4" maxlength="20">
+
+    <input id="signUpEmail" type="email"
+        placeholder="Email — البريد الإلكتروني">
+
+    <input id="signUpPassword" type="password"
+        placeholder="Password — كلمة المرور">
+
+    <input id="signUpConfirmPassword" type="password"
+        placeholder="Confirm Password — تأكيد كلمة المرور">
+
+    <button id="createAccountBtn">CREATE ACCOUNT — إنشاء الحساب</button>
+    <button id="backToAccountBtn" class="secondary-btn">BACK — رجوع</button>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div id="dashboardScreen" class="app-screen hidden">
+
+    <header class="dashboard-header">
+        <h2>BarberBook</h2>
+        <button id="profileBtn">👤</button>
+    </header>
+
+    <h2>الرئيسية</h2>
+    <p>مرحباً بك في BarberBook</p>
+
+    <div class="dashboard-card">
+        <h3>مواعيد اليوم</h3>
+        <p id="todayAppointments">لا توجد مواعيد بعد</p>
+    </div>
+
+    <h3>المواعيد القادمة</h3>
+    <div class="dashboard-card" id="upcomingAppointments">
+        لا توجد مواعيد قادمة
+    </div>
+
+    <div class="quick-actions">
+        <button id="addAppointmentBtn">+ موعد جديد</button>
+        <button id="addClientBtn" class="secondary-btn">+ عميل جديد</button>
+    </div>
+
+    <nav class="bottom-nav">
+        <button>الرئيسية</button>
+        <button>المواعيد</button>
+        <button>العملاء</button>
+    </nav>
+</div>
+
     .container {
       max-width: 440px;
       margin: 50px auto;
