@@ -568,9 +568,22 @@ function replaceView(id) {
 // Go back using browser history
 function goBack() {
     if (viewStack.length > 0) {
-        history.back();
+        const previousView = viewStack.pop();
+        renderView(previousView);
+
+        history.replaceState(
+            { barberBook: true, screen: previousView },
+            "",
+            "#" + previousView
+        );
     } else {
-        replaceView("welcomeScreen");
+        renderView("welcomeScreen");
+
+        history.replaceState(
+            { barberBook: true, screen: "welcomeScreen" },
+            "",
+            "#welcomeScreen"
+        );
     }
 }
 
