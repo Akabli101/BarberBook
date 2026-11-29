@@ -3069,6 +3069,16 @@ onClick("logInChoiceBtn", function() {
     navigateTo("loginSection");
 });
 
+   onClick("profileCreateAccountBtn", function() {
+    resetSignUpForm();
+    navigateTo("signUpScreen");
+});
+
+onClick("profileLoginBtn", function() {
+    clearMessage("message");
+    navigateTo("loginSection");
+});
+
 onClick("backToAccountBtn", function() {
     navigateTo("accountChoiceScreen");
 });
