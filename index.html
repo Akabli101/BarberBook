@@ -3423,6 +3423,14 @@ onClick("profileBtn", function() {
             : "وضع الحساب الإلكتروني"
     );
 
+    const isOffline = appMode === "offline";
+
+    getElement("profileCreateAccountBtn")
+        ?.classList.toggle("hidden", !isOffline);
+
+    getElement("profileLoginBtn")
+        ?.classList.toggle("hidden", !isOffline);
+
     navigateTo("profileScreen");
 });
 
