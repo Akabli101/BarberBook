@@ -2210,6 +2210,19 @@ button,
 #upcomingAppointments .empty-state {
     margin-bottom: 20px;
 }
+   /* FINAL DASHBOARD TITLE POSITIONING */
+
+/* Move welcome message higher inside its card */
+#dashboardScreen .dashboard-welcome > div {
+    position: relative;
+    top: -18px;
+    transform: none !important;
+}
+
+/* Move ONLY the upcoming appointments heading down */
+#dashboardScreen .section-heading:has(+ #upcomingAppointments) {
+    margin-top: 18px;
+}
    
 </style>
 
