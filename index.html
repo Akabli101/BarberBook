@@ -2132,6 +2132,55 @@ button,
     transform: scale(.97);
     background: #1b3b58;
 }
+
+   /* =========================================
+   BARBERBOOK — FINAL ALIGNMENT FIXES
+========================================= */
+
+/* Move dashboard welcome content slightly upward */
+
+#dashboardScreen .dashboard-welcome > div {
+    transform: translateY(-4px);
+}
+
+/* Correct password field and eye icon positioning */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    margin: 0;
+    padding-right: 48px;
+    box-sizing: border-box;
+}
+
+.password-input-wrapper .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+
+    width: 30px;
+    height: 30px;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    color: #70d5ff;
+    z-index: 2;
+}
    
 </style>
 
