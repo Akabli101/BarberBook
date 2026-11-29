@@ -4650,11 +4650,10 @@ onClick("sendResetButton", async function() {
     try {
 
         const { error } = await supabaseClient.auth
-            .resetPasswordForEmail(email, {
-                redirectTo: window.location.origin +
-                    window.location.pathname
-            });
-
+    .resetPasswordForEmail(email, {
+        redirectTo: "https://barberbook-9ur.pages.dev/"
+    });
+       
         if (error) throw error;
 
         showMessage(
