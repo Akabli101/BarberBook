@@ -1340,6 +1340,798 @@ select option {
     color: var(--gold);
     cursor: pointer;
 }
+
+   /* =========================================
+   BARBERBOOK REDESIGN — PART 1
+   COLORS & GLOBAL APPEARANCE
+========================================= */
+
+:root {
+    --bg: #080f1c;
+    --card: #111e30;
+    --card-light: #192b40;
+
+    --gold: #27baff;
+    --gold-light: #70d5ff;
+
+    --white: #f4f8ff;
+    --gray: #a9bdd2;
+    --gray-dark: #71869e;
+
+    --border: #263e58;
+
+    --danger: #ff5c70;
+    --success: #35d69a;
+
+    --blue-glow: rgba(39, 186, 255, 0.16);
+}
+
+/* Main background */
+
+body {
+    background:
+        radial-gradient(
+            circle at top right,
+            #142b46 0%,
+            transparent 38%
+        ),
+        #080f1c;
+
+    color: var(--white);
+    font-family: Arial, sans-serif;
+}
+
+/* Screen backgrounds */
+
+.app-screen,
+.screen,
+.auth-container {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(39, 186, 255, 0.07),
+            transparent 40%
+        ),
+        var(--bg);
+}
+
+/* Main headings */
+
+.screen-title,
+.page-header h1,
+.page-header h2,
+.dashboard-welcome h2,
+.auth-card h2,
+.section-heading h2 {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* General cards */
+
+.card,
+.dashboard-welcome,
+.dashboard-card,
+.stat-card,
+.action-card,
+.list-item,
+.form-card,
+.auth-card,
+.account-card,
+.mode-option {
+    background: linear-gradient(
+        145deg,
+        #14243a,
+        #0e1929
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Main buttons */
+
+.primary-btn {
+    background: linear-gradient(
+        135deg,
+        #159fe8,
+        #0876c5
+    );
+
+    color: #ffffff;
+    border: 1px solid #48c5ff;
+    border-radius: 13px;
+
+    padding: 15px;
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 18px rgba(20, 165, 240, 0.20);
+}
+
+.primary-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #45c5ff,
+        #168edb
+    );
+}
+
+/* Secondary buttons */
+
+.secondary-btn,
+.back-button {
+    background: rgba(39, 186, 255, 0.06);
+    color: var(--gold);
+
+    border: 1px solid #278fc4;
+    border-radius: 13px;
+
+    padding: 14px;
+    font-weight: 600;
+}
+
+.secondary-btn:hover,
+.back-button:hover {
+    background: var(--blue-glow);
+}
+
+/* Input fields */
+
+input,
+textarea,
+select {
+    background: #0c1929;
+    color: var(--white);
+
+    border: 1px solid #29445f;
+    border-radius: 12px;
+
+    padding: 15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 3px rgba(39, 186, 255, 0.12);
+}
+
+/* Labels and descriptions */
+
+label {
+    color: #c1d4e8;
+}
+
+p,
+.stat-label {
+    color: var(--gray);
+}
+
+/* Smooth visual transitions */
+
+button,
+.card,
+.dashboard-welcome,
+.stat-card,
+.action-card,
+.list-item {
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+   }
+
+   /* =========================================
+   BARBERBOOK REDESIGN — PART 2
+   DASHBOARD & STATISTICS
+========================================= */
+
+/* Dashboard spacing */
+
+#dashboardScreen {
+    padding: 24px 20px 115px !important;
+    gap: 0;
+}
+
+/* Dashboard header */
+
+#dashboardScreen .page-header {
+    margin-bottom: 25px;
+    padding: 5px 0;
+}
+
+#dashboardScreen .page-header h1 {
+    color: #70d5ff;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+#dashboardScreen .page-header p {
+    color: #9eb5cc;
+    font-size: 13px;
+}
+
+/* Profile icon */
+
+#dashboardScreen .icon-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: #142c44;
+    color: #70d5ff;
+    border: 1px solid #278fc4;
+    font-size: 21px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Welcome card */
+
+#dashboardScreen .dashboard-welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 20px;
+    margin-bottom: 22px;
+    border-radius: 20px;
+    border: 1px solid #287eb0;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(39, 186, 255, 0.22),
+            transparent 65%
+        ),
+        linear-gradient(135deg, #172f49, #101c2d);
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+#dashboardScreen .dashboard-welcome h2 {
+    color: #70d5ff;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+#dashboardScreen .dashboard-welcome p {
+    color: #c0d3e5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Statistics layout */
+
+#dashboardScreen .stats-grid {
+    gap: 13px;
+    margin-bottom: 28px;
+}
+
+#dashboardScreen .stat-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 112px;
+    padding: 19px 12px;
+    border-radius: 18px;
+    border: 1px solid #285273;
+
+    background: linear-gradient(
+        145deg,
+        #172e46,
+        #101c2c
+    );
+
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, 0.2);
+}
+
+#dashboardScreen .stat-label {
+    color: #a9c4dc;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#dashboardScreen .stat-card strong {
+    color: #70d5ff;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* Section headings */
+
+#dashboardScreen .section-heading {
+    margin-bottom: 14px;
+}
+
+#dashboardScreen .section-heading h2 {
+    color: #e8f5ff;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* Quick action cards */
+
+#dashboardScreen .quick-actions {
+    gap: 13px;
+    margin: 8px 0 28px;
+}
+
+#dashboardScreen .action-card {
+    min-height: 112px;
+    padding: 18px 12px;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        145deg,
+        #172e46,
+        #101c2c
+    );
+
+    border: 1px solid #285273;
+    color: #eaf7ff;
+
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, 0.2);
+}
+
+#dashboardScreen .action-card:active {
+    transform: scale(0.97);
+    border-color: #70d5ff;
+    background: #1b3b58;
+}
+
+#dashboardScreen .action-icon {
+    color: #70d5ff;
+    font-size: 30px;
+}
+
+/* Today's and upcoming appointments */
+
+#dashboardScreen .list-item {
+    margin-bottom: 12px;
+    padding: 17px;
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        #15283d,
+        #101b2a
+    );
+    border: 1px solid #29445f;
+}
+
+#dashboardScreen .list-item h3 {
+    color: #70d5ff;
+    font-size: 16px;
+}
+
+#dashboardScreen .list-item p {
+    color: #b2c6d9;
+    line-height: 1.8;
+}
+
+#dashboardScreen .empty-state {
+    padding: 25px 15px;
+    border: 1px dashed #29445f;
+    border-radius: 15px;
+    color: #8fa9c1;
+    background: rgba(17, 30, 48, 0.55);
+}
+
+/* View all button */
+
+#dashboardScreen .text-btn {
+    color: #70d5ff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Bottom navigation */
+
+.bottom-nav {
+    background: rgba(10, 20, 33, 0.97);
+    border-top: 1px solid #29445f;
+    box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+}
+
+.nav-btn {
+    color: #8199b1;
+    font-weight: 600;
+}
+
+.nav-btn.active {
+    color: #70d5ff;
+}
+
+.nav-btn.active span {
+    text-shadow: 0 0 12px rgba(39, 186, 255, 0.5);
+}
+
+.nav-btn:active {
+    background: rgba(39, 186, 255, 0.1);
+}
+
+   /* =========================================
+   BARBERBOOK REDESIGN — PART 3
+   FORMS, LISTS, MENUS & FINAL DETAILS
+========================================= */
+
+/* All app screens */
+
+#appShell .screen {
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(39, 186, 255, 0.055),
+            transparent 38%
+        ),
+        #080f1c;
+
+    padding: 24px 20px 110px;
+}
+
+/* Page headings */
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1,
+.page-header h2 {
+    color: #70d5ff;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.page-header p {
+    color: #9eb5cc;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Header icon buttons */
+
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid #278fc4;
+    background: #142b42;
+    color: #70d5ff;
+    font-size: 20px;
+}
+
+.icon-btn:active {
+    background: #1e4666;
+    transform: scale(0.95);
+}
+
+/* Forms */
+
+.form-card,
+.auth-card,
+.account-card {
+    background: linear-gradient(
+        145deg,
+        #14243a,
+        #0e1929
+    );
+
+    border: 1px solid #29445f;
+    border-radius: 19px;
+    padding: 23px 19px;
+    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.22);
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    color: #c4d9ec;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Search and filter fields */
+
+.search-container,
+.filter-container {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.search-container input,
+.filter-container select {
+    background: #0d1b2c;
+    border: 1px solid #29445f;
+    border-radius: 13px;
+}
+
+/* Appointment and client lists */
+
+.list-container {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.list-item {
+    background: linear-gradient(
+        145deg,
+        #172b41,
+        #101c2c
+    );
+
+    border: 1px solid #29445f;
+    border-radius: 16px;
+    padding: 17px;
+    margin-bottom: 13px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.list-item h3 {
+    color: #70d5ff;
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.list-item p {
+    color: #b4c9dc;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Buttons inside lists */
+
+.list-actions,
+.form-actions {
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.list-actions button,
+.form-actions button {
+    border-radius: 11px;
+}
+
+/* Danger buttons */
+
+.danger-btn {
+    background: #a82d43;
+    color: white;
+    border: 1px solid #e34b65;
+    border-radius: 11px;
+    padding: 12px;
+}
+
+/* Messages */
+
+.message,
+.form-message {
+    border-radius: 11px;
+    padding: 12px;
+    line-height: 1.7;
+}
+
+.message-error {
+    color: #ff7182;
+}
+
+.message-success {
+    color: #48dfa5;
+}
+
+/* Welcome and account screens */
+
+.welcome-logo,
+.mode-logo,
+.auth-logo {
+    color: #70d5ff;
+    text-shadow: 0 0 22px rgba(39, 186, 255, 0.18);
+}
+
+.welcome-description,
+.screen-subtitle,
+.auth-subtitle {
+    color: #a9bdd2;
+    line-height: 1.9;
+}
+
+/* Account and mode selection cards */
+
+.mode-option,
+.account-card {
+    background: linear-gradient(
+        145deg,
+        #172e46,
+        #101c2c
+    );
+
+    border: 1px solid #294d6b;
+    border-radius: 18px;
+}
+
+.mode-option:active {
+    border-color: #70d5ff;
+    transform: scale(0.98);
+}
+
+.mode-option h3,
+.account-card h2 {
+    color: #70d5ff;
+}
+
+/* Password visibility button */
+
+.password-toggle {
+    color: #70d5ff;
+}
+
+/* Links */
+
+.text-link,
+#dashboardScreen .text-btn {
+    color: #70d5ff;
+}
+
+/* General card hover and touch effects */
+
+.action-card:active,
+.mode-option:active,
+.primary-btn:active,
+.secondary-btn:active {
+    transform: scale(0.98);
+}
+
+/* Scrollbar */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #285273 #080f1c;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 380px) {
+    #appShell .screen {
+        padding: 20px 15px 105px;
+    }
+
+    .page-header h1,
+    .page-header h2 {
+        font-size: 20px;
+    }
+
+    .stat-card {
+        padding: 15px 10px;
+    }
+
+    .stat-card strong {
+        font-size: 25px;
+    }
+
+    .form-card,
+    .auth-card {
+        padding: 19px 15px;
+    }
+}
+
+/* Larger screens */
+
+@media (min-width: 600px) {
+    #appShell .screen {
+        padding-top: 35px;
+    }
+}
+
+   /* =========================================
+   BARBERBOOK — DASHBOARD SELECTOR CORRECTION
+========================================= */
+
+.dashboard-screen {
+    background:
+        radial-gradient(circle at top right, #142b46, transparent 40%),
+        #080f1c;
+}
+
+.dashboard-header {
+    margin-bottom: 25px;
+}
+
+.dashboard-brand {
+    color: #70d5ff;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.profile-button {
+    background: #142b42;
+    border: 1px solid #278fc4;
+    color: #70d5ff;
+    box-shadow: 0 4px 15px rgba(0,0,0,.2);
+}
+
+.dashboard-greeting {
+    padding: 20px;
+    border: 1px solid #287eb0;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #172f49, #101c2d);
+}
+
+.dashboard-greeting h2 {
+    color: #70d5ff;
+}
+
+.dashboard-greeting p {
+    color: #c0d3e5;
+    line-height: 1.8;
+}
+
+.dashboard-stats {
+    gap: 13px;
+}
+
+.dashboard-stats .stat-card {
+    min-height: 112px;
+    border-radius: 18px;
+    border-color: #285273;
+    background: linear-gradient(145deg, #172e46, #101c2c);
+    box-shadow: 0 7px 20px rgba(0,0,0,.2);
+}
+
+.dashboard-stats .stat-card h3 {
+    color: #70d5ff;
+    font-size: 29px;
+}
+
+.dashboard-stats .stat-card p {
+    color: #a9c4dc;
+}
+
+.dashboard-section {
+    margin-bottom: 25px;
+}
+
+.dashboard-section .section-heading {
+    color: #e8f5ff;
+    font-size: 18px;
+}
+
+.dashboard-card {
+    border-radius: 17px;
+    border-color: #285273;
+    background: linear-gradient(145deg, #172e46, #101c2c);
+}
+
+.quick-actions button {
+    min-height: 65px;
+    border: 1px solid #285273;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #172e46, #101c2c);
+    color: #70d5ff;
+    font-weight: 700;
+}
+
+.quick-actions button:active {
+    transform: scale(.97);
+    background: #1b3b58;
+}
    
 </style>
 
