@@ -1,84 +1,55 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<meta name="theme-color"
+content="#121212">
+
 <title>BarberBook</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    padding: 24px;
+    min-height: 100vh;
     background: #121212;
-    color: white;
+    color: #ffffff;
     font-family: Arial, sans-serif;
+    padding: 0;
+    overflow-x: hidden;
 }
 
-.hidden {
-    display: none !important;
-}
-
-.container {
-    max-width: 440px;
-    margin: 50px auto;
-    text-align: center;
-}
-
-.logo {
-    color: #D4AF37;
-    font-size: 36px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #BDBDBD;
-    margin-bottom: 30px;
-}
-
-.card {
-    background: #1E1E1E;
-    padding: 24px;
-    border-radius: 16px;
-    text-align: right;
-}
-
-h2 {
-    color: #D4AF37;
-}
-
-label {
-    display: block;
-    margin: 16px 0 8px;
-}
-
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #444;
-    border-radius: 8px;
-    background: #292929;
-    color: white;
-    font-size: 16px;
-    direction: ltr;
-    margin-bottom: 12px;
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
 }
 
 button {
-    padding: 14px;
-    border: 0;
-    border-radius: 8px;
-    background: #D4AF37;
-    color: #121212;
-    font-size: 16px;
-    font-weight: bold;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 button:disabled {
@@ -86,1145 +57,3480 @@ button:disabled {
     cursor: not-allowed;
 }
 
-.link {
-    display: block;
-    margin-top: 20px;
-    color: #D4AF37;
-    text-align: center;
-    cursor: pointer;
-    text-decoration: underline;
+.hidden {
+    display: none !important;
 }
 
-#message {
-    position: static;
-    margin-top: 8px;
+/* =====================================
+   2. COLOR VARIABLES
+===================================== */
+
+:root {
+
+    --bg: #121212;
+
+    --card: #1e1e1e;
+
+    --card-light: #292929;
+
+    --gold: #D4AF37;
+
+    --gold-light: #e6c75a;
+
+    --white: #ffffff;
+
+    --gray: #bdbdbd;
+
+    --gray-dark: #777777;
+
+    --border: #383838;
+
+    --danger: #ff5555;
+
+    --success: #42c77a;
+
+}
+
+/* =====================================
+   3. GENERAL BUTTONS
+===================================== */
+
+.primary-btn {
+
     width: 100%;
-    color: #ff5555;
-    text-align: center;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
 
-/* MAIN SCREENS */
-
-.welcome-screen,
-.app-screen {
-    position: fixed;
-    inset: 0;
-    background: #121212;
-    color: white;
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-    z-index: 9999;
-    overflow-y: auto;
-}
-
-.welcome-screen h1 {
-    color: #D4AF37;
-    font-size: 42px;
-    letter-spacing: 2px;
-}
-
-.welcome-screen p,
-.app-screen p {
-    color: #ccc;
-    margin-bottom: 30px;
-}
-
-.welcome-screen button,
-.app-screen > button,
-.app-screen input {
-    width: 100%;
-    max-width: 300px;
-    margin-bottom: 14px;
     padding: 15px;
-    border-radius: 8px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: var(--gold);
+
+    color: var(--bg);
+
+    font-size: 16px;
+
+    font-weight: bold;
+
 }
 
-.app-screen h2 {
-    color: #D4AF37;
-}
+.primary-btn:hover {
 
-.app-screen input {
-    background: #222;
-    color: white;
-    border: 1px solid #555;
+    background: var(--gold-light);
+
 }
 
 .secondary-btn {
-    background: transparent !important;
-    color: #D4AF37 !important;
-    border: 1px solid #D4AF37 !important;
-}
 
-.dashboard-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     width: 100%;
-}
 
-.dashboard-header h2 {
-    color: #D4AF37;
-}
+    padding: 14px;
 
-#profileBtn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    border: 1px solid var(--gold);
+
+    border-radius: 9px;
+
     background: transparent;
-    border: 1px solid #D4AF37;
-    color: #D4AF37;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
+
+    color: var(--gold);
+
+    font-size: 15px;
+
+    font-weight: bold;
+
 }
 
-.dashboard-card {
-    background: #222;
-    border: 1px solid #D4AF37;
-    border-radius: 12px;
-    padding: 20px;
-    width: 100%;
-    margin: 12px 0;
+.secondary-btn:hover {
+
+    background: rgba(212, 175, 55, 0.1);
+
 }
 
-.dashboard-card h3,
-.app-screen h3 {
-    color: #D4AF37;
-}
+.danger-btn {
 
-.quick-actions {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-    margin-top: 20px;
-}
+    background: var(--danger);
 
-.quick-actions button {
-    flex: 1;
-    font-size: 14px;
-}
-
-.bottom-nav {
-    display: flex;
-    justify-content: space-around;
-    width: 100%;
-    margin-top: auto;
-    padding-top: 25px;
-    border-top: 1px solid #333;
-}
-
-.bottom-nav button {
-    background: none;
     color: white;
-    font-size: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 12px;
+
 }
 
-/* PASSWORD VISIBILITY */
+/* =====================================
+   4. INPUT FIELDS
+===================================== */
+
+input,
+textarea,
+select {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 8px;
+
+    margin-bottom: 16px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    background: var(--card-light);
+
+    color: var(--white);
+
+    font-size: 16px;
+
+    outline: none;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+
+    border-color: var(--gold);
+
+}
+
+input::placeholder,
+textarea::placeholder {
+
+    color: var(--gray-dark);
+
+}
+
+textarea {
+
+    resize: vertical;
+
+    min-height: 90px;
+
+}
+
+label {
+
+    display: block;
+
+    margin-top: 12px;
+
+    color: var(--gray);
+
+    font-size: 14px;
+
+    text-align: right;
+
+}
+
+select option {
+
+    background: var(--card);
+
+    color: white;
+
+}
+
+/* =====================================
+   5. SCREEN MANAGEMENT
+===================================== */
+
+.app-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    background: var(--bg);
+
+    color: var(--white);
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: 25px 20px;
+
+    overflow-y: auto;
+
+    z-index: 100;
+
+}
+
+.screen-content {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    margin: 0 auto;
+
+}
+
+.screen-title {
+
+    color: var(--gold);
+
+    font-size: 25px;
+
+    margin-bottom: 10px;
+
+    text-align: center;
+
+}
+
+.screen-subtitle {
+
+    color: var(--gray);
+
+    font-size: 14px;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+/* =====================================
+   6. WELCOME SCREEN
+===================================== */
+
+.welcome-screen {
+
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+.welcome-logo {
+
+    color: var(--gold);
+
+    font-size: 43px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+
+}
+
+.welcome-description {
+
+    color: var(--gray);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 40px;
+
+}
+
+.welcome-screen .primary-btn {
+
+    max-width: 300px;
+
+}
+
+/* =====================================
+   7. MODE SELECTION SCREEN
+===================================== */
+
+.mode-screen {
+
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+.mode-logo {
+
+    color: var(--gold);
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    margin-bottom: 35px;
+
+}
+
+.mode-option {
+
+    width: 100%;
+
+    max-width: 350px;
+
+    margin-bottom: 18px;
+
+    padding: 20px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    background: var(--card);
+
+    color: white;
+
+    text-align: center;
+
+}
+
+.mode-option h3 {
+
+    color: var(--gold);
+
+    margin-bottom: 10px;
+
+    font-size: 18px;
+
+}
+
+.mode-option p {
+
+    color: var(--gray);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+.mode-option:hover {
+
+    border-color: var(--gold);
+
+}
+
+/* =====================================
+   8. ACCOUNT CHOICE SCREEN
+===================================== */
+
+.account-screen {
+
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+.account-card {
+
+    width: 100%;
+
+    max-width: 360px;
+
+    background: var(--card);
+
+    padding: 25px;
+
+    border-radius: 14px;
+
+    border: 1px solid var(--border);
+
+}
+
+.account-card h2 {
+
+    color: var(--gold);
+
+    margin-bottom: 12px;
+
+}
+
+.account-card p {
+
+    color: var(--gray);
+
+    margin-bottom: 25px;
+
+    line-height: 1.6;
+
+}
+
+.account-card button {
+
+    margin-bottom: 14px;
+
+}
+
+/* =====================================
+   9. AUTHENTICATION CONTAINER
+===================================== */
+
+.auth-container {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: var(--bg);
+
+    overflow-y: auto;
+
+    padding: 35px 20px;
+
+    z-index: 200;
+
+}
+
+.auth-content {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    margin: 25px auto;
+
+}
+
+.auth-logo {
+
+    text-align: center;
+
+    color: var(--gold);
+
+    font-size: 35px;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+
+}
+
+.auth-subtitle {
+
+    text-align: center;
+
+    color: var(--gray);
+
+    margin-bottom: 30px;
+
+}
+
+.auth-card {
+
+    background: var(--card);
+
+    border-radius: 14px;
+
+    padding: 24px;
+
+    border: 1px solid var(--border);
+
+}
+
+.auth-card h2 {
+
+    color: var(--gold);
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+.auth-card button {
+
+    margin-top: 8px;
+
+}
+
+/* =====================================
+   10. PASSWORD VISIBILITY
+===================================== */
 
 .password-wrap {
+
     position: relative;
+
     width: 100%;
+
 }
 
 .password-wrap input {
+
     padding-right: 48px;
+
+    direction: ltr;
+
 }
 
-#togglePassword {
+.password-toggle {
+
     position: absolute;
-    right: 8px;
+
+    right: 10px;
+
     top: 50%;
+
     transform: translateY(-50%);
-    width: 32px;
-    height: 32px;
+
+    width: 30px;
+
+    height: 30px;
+
     padding: 0;
-    background: transparent;
+
     border: none;
+
+    background: transparent;
+
+    color: var(--gold);
+
+    font-size: 18px;
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
 }
 
-.auth-back {
+/* =====================================
+   11. AUTHENTICATION MESSAGES
+===================================== */
+
+.form-message {
+
     width: 100%;
-    margin-top: 10px;
+
+    margin-top: 15px;
+
+    padding: 10px;
+
+    border-radius: 7px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
 }
+
+.message-error {
+
+    color: var(--danger);
+
+}
+
+.message-success {
+
+    color: var(--success);
+
+}
+
+.text-link {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 20px;
+
+    color: var(--gold);
+
+    text-decoration: underline;
+
+    cursor: pointer;
+
+}
+
+/* =====================================
+   12. DASHBOARD SCREEN
+===================================== */
+
+.dashboard-screen {
+
+    justify-content: flex-start;
+
+    padding-bottom: 100px;
+
+}
+
+.dashboard-header {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+}
+
+.dashboard-brand {
+
+    color: var(--gold);
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+}
+
+.profile-button {
+
+    width: 44px;
+
+    height: 44px;
+
+    border-radius: 50%;
+
+    border: 1px solid var(--gold);
+
+    background: transparent;
+
+    color: var(--gold);
+
+    font-size: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.dashboard-greeting {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    text-align: right;
+
+    margin-bottom: 25px;
+
+}
+
+.dashboard-greeting h2 {
+
+    color: var(--gold);
+
+    font-size: 23px;
+
+    margin-bottom: 8px;
+
+}
+
+.dashboard-greeting p {
+
+    color: var(--gray);
+
+    font-size: 14px;
+
+}
+
+/* =====================================
+   13. DASHBOARD STATISTICS
+===================================== */
+
+.dashboard-stats {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+}
+
+.stat-card {
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    text-align: center;
+
+}
+
+.stat-card h3 {
+
+    color: var(--gold);
+
+    font-size: 25px;
+
+    margin-bottom: 8px;
+
+}
+
+.stat-card p {
+
+    color: var(--gray);
+
+    font-size: 13px;
+
+}
+
+/* =====================================
+   14. DASHBOARD CARDS
+===================================== */
+
+.dashboard-section {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    margin-bottom: 22px;
+
+}
+
+.section-heading {
+
+    color: var(--gold);
+
+    font-size: 18px;
+
+    margin-bottom: 12px;
+
+    text-align: right;
+
+}
+
+.dashboard-card {
+
+    width: 100%;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    margin-bottom: 12px;
+
+}
+
+.dashboard-card p {
+
+    color: var(--gray);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+.empty-state {
+
+    color: var(--gray);
+
+    text-align: center;
+
+    padding: 25px 10px;
+
+    font-size: 14px;
+
+}
+
+/* =====================================
+   15. DASHBOARD QUICK ACTIONS
+===================================== */
+
+.quick-actions {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin: 20px 0;
+
+}
+
+.quick-actions button {
+
+    min-height: 55px;
+
+    font-size: 14px;
+
+}
+
+/* =====================================
+   16. BOTTOM NAVIGATION
+===================================== */
+
+.bottom-nav {
+
+    position: fixed;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    min-height: 72px;
+
+    background: #1b1b1b;
+
+    border-top: 1px solid var(--border);
+
+    display: flex;
+
+    justify-content: space-around;
+
+    align-items: center;
+
+    z-index: 500;
+
+    padding-bottom: env(safe-area-inset-bottom);
+
+}
+
+.nav-btn {
+
+    flex: 1;
+
+    height: 65px;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--gray);
+
+    font-size: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+.nav-btn span {
+
+    font-size: 20px;
+
+}
+
+.nav-btn.active {
+
+    color: var(--gold);
+
+}
+
+.nav-btn:active {
+
+    background: rgba(212, 175, 55, 0.08);
+
+}
+
+/* =====================================
+   17. GENERAL PAGE HEADERS
+===================================== */
+
+.page-header {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+}
+
+.page-header h2 {
+
+    color: var(--gold);
+
+    font-size: 23px;
+
+}
+
+.back-button {
+
+    background: transparent;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold);
+
+    border-radius: 8px;
+
+    padding: 10px 16px;
+
+    font-size: 14px;
+
+}
+
+/* =====================================
+   18. LIST ITEMS
+===================================== */
+
+.list-container {
+
+    width: 100%;
+
+    max-width: 500px;
+
+}
+
+.list-item {
+
+    width: 100%;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    padding: 16px;
+
+    margin-bottom: 12px;
+
+}
+
+.list-item h3 {
+
+    color: var(--gold);
+
+    font-size: 17px;
+
+    margin-bottom: 8px;
+
+}
+
+.list-item p {
+
+    color: var(--gray);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.list-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 12px;
+
+}
+
+.list-actions button {
+
+    flex: 1;
+
+}
+
+/* =====================================
+   19. ADD FORMS
+===================================== */
+
+.form-card {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    margin-bottom: 25px;
+
+}
+
+.form-card h3 {
+
+    color: var(--gold);
+
+    margin-bottom: 20px;
+
+}
+
+.form-actions {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 15px;
+
+}
+
+.form-actions button {
+
+    flex: 1;
+
+}
+
+/* =====================================
+   20. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 360px) {
+
+    .welcome-logo {
+
+        font-size: 34px;
+
+    }
+
+    .dashboard-brand {
+
+        font-size: 21px;
+
+    }
+
+    .dashboard-stats {
+
+        gap: 8px;
+
+    }
+
+    .stat-card {
+
+        padding: 13px;
+
+    }
+
+    .quick-actions {
+
+        gap: 8px;
+
+    }
+
+    .quick-actions button {
+
+        font-size: 12px;
+
+    }
+
+}
+
+@media (min-width: 600px) {
+
+    .app-screen {
+
+        padding: 35px;
+
+    }
+
+    .dashboard-screen {
+
+        align-items: center;
+
+    }
+
+}
+
+/* =====================================
+   END OF PART 1.1 CSS
+===================================== */
+
 </style>
+
 </head>
 
 <body>
 
-<!-- WELCOME SCREEN -->
+<!-- =====================================
+     21. WELCOME SCREEN
+===================================== -->
 
-<div id="welcomeScreen" class="welcome-screen">
-    <h1>BarberBook</h1>
-    <p>إدارة مواعيدك بسهولة واحترافية</p>
-    <button id="getStartedBtn">GET STARTED — ابدأ</button>
+<div id="welcomeScreen"
+class="app-screen welcome-screen">
+
+    <div class="welcome-logo">
+        BarberBook
+    </div>
+
+    <p class="welcome-description">
+        إدارة مواعيدك بسهولة واحترافية
+    </p>
+
+    <button
+        id="getStartedBtn"
+        class="primary-btn">
+
+        GET STARTED — ابدأ
+
+    </button>
+
 </div>
 
-<!-- ONLINE / OFFLINE SCREEN -->
+<!-- =====================================
+     22. MODE SELECTION SCREEN
+===================================== -->
 
-<div id="modeScreen" class="app-screen">
-    <h2>Welcome to BarberBook</h2>
-    <p>كيف تريد استخدام التطبيق؟</p>
+<div id="modeScreen"
+class="app-screen mode-screen">
 
-    <button id="onlineBtn">
-        ONLINE — متصل بالإنترنت
-    </button>
+    <div class="screen-content">
 
-    <button id="offlineBtn" class="secondary-btn">
-        OFFLINE — بدون إنترنت
-    </button>
+        <div class="mode-logo">
+            BarberBook
+        </div>
+
+        <h2 class="screen-title">
+            Welcome to BarberBook
+        </h2>
+
+        <p class="screen-subtitle">
+            كيف تريد استخدام التطبيق؟
+        </p>
+
+        <button
+            id="onlineBtn"
+            class="mode-option">
+
+            <h3>
+                ONLINE — متصل بالإنترنت
+            </h3>
+
+            <p>
+                احفظ بياناتك على الإنترنت
+                واستخدم حسابك من أجهزة مختلفة.
+            </p>
+
+        </button>
+
+        <button
+            id="offlineBtn"
+            class="mode-option">
+
+            <h3>
+                OFFLINE — بدون إنترنت
+            </h3>
+
+            <p>
+                استخدم التطبيق بدون اتصال بالإنترنت
+                واحفظ بياناتك على جهازك.
+            </p>
+
+        </button>
+
+    </div>
+
 </div>
 
-<!-- ACCOUNT CHOICE SCREEN -->
+<!-- =====================================
+     23. ACCOUNT CHOICE SCREEN
+===================================== -->
 
-<div id="accountChoiceScreen" class="app-screen">
-    <h2>Your Account</h2>
-    <p>اختر طريقة الدخول</p>
+<div id="accountChoiceScreen"
+class="app-screen account-screen">
 
-    <button id="signUpChoiceBtn">
-        SIGN UP — إنشاء حساب
-    </button>
+    <div class="account-card">
 
-    <button id="logInChoiceBtn" class="secondary-btn">
-        LOG IN — تسجيل الدخول
-    </button>
+        <h2>
+            Your Account
+        </h2>
 
-    <button id="backToModeBtn" class="secondary-btn">
-        BACK — رجوع
-    </button>
+        <p>
+            اختر طريقة الدخول إلى BarberBook
+        </p>
+
+        <button
+            id="signUpChoiceBtn"
+            class="primary-btn">
+
+            SIGN UP — إنشاء حساب
+
+        </button>
+
+        <button
+            id="logInChoiceBtn"
+            class="secondary-btn">
+
+            LOG IN — تسجيل الدخول
+
+        </button>
+
+        <button
+            id="backToModeBtn"
+            class="secondary-btn">
+
+            BACK — رجوع
+
+        </button>
+
+    </div>
+
 </div>
+
+<!-- =====================================
+     END OF PART 1.1
+===================================== -->
+
+    <!-- =========================================
+     PART 1.2 — APPLICATION SCREENS
+========================================= -->
 
 <!-- SIGN UP SCREEN -->
+<section id="signUpScreen" class="screen">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>إنشاء حساب جديد</h2>
+            <p>أنشئ حسابك وابدأ في إدارة مواعيدك</p>
+        </div>
 
-<div id="signUpScreen" class="app-screen">
-    <h2>Create Account</h2>
-    <p>إنشاء حساب جديد</p>
+        <div class="form-group">
+            <label for="signUpUsername">اسم المستخدم</label>
+            <input
+                type="text"
+                id="signUpUsername"
+                placeholder="أدخل اسم المستخدم"
+                autocomplete="username"
+                maxlength="20"
+            >
+        </div>
 
-    <input id="signUpUsername"
-        type="text"
-        placeholder="Username — اسم المستخدم"
-        minlength="4"
-        maxlength="20">
+        <div class="form-group">
+            <label for="signUpEmail">البريد الإلكتروني</label>
+            <input
+                type="email"
+                id="signUpEmail"
+                placeholder="example@email.com"
+                autocomplete="email"
+            >
+        </div>
 
-    <input id="signUpEmail"
-        type="email"
-        placeholder="Email — البريد الإلكتروني">
+        <div class="form-group">
+            <label for="signUpPassword">كلمة المرور</label>
+            <input
+                type="password"
+                id="signUpPassword"
+                placeholder="أدخل كلمة المرور"
+                autocomplete="new-password"
+            >
+        </div>
 
-    <input id="signUpPassword"
-        type="password"
-        placeholder="Password — كلمة المرور">
+        <div class="form-group">
+            <label for="signUpConfirmPassword">تأكيد كلمة المرور</label>
+            <input
+                type="password"
+                id="signUpConfirmPassword"
+                placeholder="أعد إدخال كلمة المرور"
+                autocomplete="new-password"
+            >
+        </div>
 
-    <input id="signUpConfirmPassword"
-        type="password"
-        placeholder="Confirm Password — تأكيد كلمة المرور">
+        <div id="signUpMessage" class="message" aria-live="polite"></div>
 
-    <button id="createAccountBtn">
-        CREATE ACCOUNT — إنشاء الحساب
-    </button>
-
-    <button id="backToAccountBtn" class="secondary-btn">
-        BACK — رجوع
-    </button>
-</div>
-
-<!-- DASHBOARD SCREEN -->
-
-<div id="dashboardScreen" class="app-screen">
-
-    <header class="dashboard-header">
-        <h2>BarberBook</h2>
-        <button id="profileBtn">👤</button>
-    </header>
-
-    <h2>الرئيسية</h2>
-    <p>مرحباً بك في BarberBook</p>
-
-    <div class="dashboard-card">
-        <h3>مواعيد اليوم</h3>
-        <p id="todayAppointments">
-            لا توجد مواعيد بعد
-        </p>
-    </div>
-
-    <h3>المواعيد القادمة</h3>
-
-    <div class="dashboard-card" id="upcomingAppointments">
-        لا توجد مواعيد قادمة
-    </div>
-
-    <div class="quick-actions">
-        <button id="addAppointmentBtn">
-            + موعد جديد
+        <button id="createAccountBtn" class="primary-btn" type="button">
+            إنشاء الحساب
         </button>
 
-        <button id="addClientBtn" class="secondary-btn">
-            + عميل جديد
+        <button id="backToAccountBtn" class="secondary-btn" type="button">
+            رجوع
         </button>
     </div>
+</section>
 
-    <nav class="bottom-nav">
-        <button>الرئيسية</button>
-        <button>المواعيد</button>
-        <button>العملاء</button>
+
+<!-- MAIN APPLICATION CONTAINER -->
+<div id="appShell" class="app-shell" style="display:none;">
+
+    <!-- DASHBOARD -->
+    <section id="dashboardScreen" class="screen">
+
+        <header class="page-header">
+            <div>
+                <h1>الرئيسية</h1>
+                <p>مرحباً بك في BarberBook</p>
+            </div>
+
+            <button id="profileBtn" class="icon-btn" type="button"
+                    aria-label="الملف الشخصي">
+                👤
+            </button>
+        </header>
+
+        <div class="dashboard-welcome card">
+            <div>
+                <h2>مرحباً بك!</h2>
+                <p>نظم عملك ومواعيدك بسهولة.</p>
+                <p id="dashboardBarberName"></p>
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">العملاء</span>
+                <strong id="dashboardTotalClients">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">المواعيد</span>
+                <strong id="dashboardTotalAppointments">0</strong>
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="section-heading">
+            <h2>إجراءات سريعة</h2>
+        </div>
+
+        <div class="quick-actions">
+
+            <button id="addClientBtn" class="action-card" type="button">
+                <span class="action-icon">＋</span>
+                <span>إضافة عميل</span>
+            </button>
+
+            <button id="addAppointmentBtn" class="action-card" type="button">
+                <span class="action-icon">📅</span>
+                <span>إضافة موعد</span>
+            </button>
+
+        </div>
+
+        <!-- TODAY'S APPOINTMENTS -->
+        <div class="section-heading">
+            <h2>مواعيد اليوم</h2>
+            <button id="viewAllAppointmentsBtn" class="text-btn" type="button">
+                عرض الكل
+            </button>
+        </div>
+
+        <div id="todayAppointments" class="list-container">
+            <p class="empty-state">لا توجد مواعيد لليوم.</p>
+        </div>
+
+        <!-- UPCOMING APPOINTMENTS -->
+        <div class="section-heading">
+            <h2>المواعيد القادمة</h2>
+        </div>
+
+        <div id="upcomingAppointments" class="list-container">
+            <p class="empty-state">لا توجد مواعيد قادمة.</p>
+        </div>
+
+    </section>
+
+
+    <!-- CLIENTS SCREEN -->
+    <section id="clientsScreen" class="screen">
+
+        <header class="page-header">
+            <div>
+                <h1>العملاء</h1>
+                <p>إدارة قائمة عملائك</p>
+            </div>
+
+            <button id="backFromClientsBtn" class="icon-btn" type="button"
+                    aria-label="رجوع">
+                ←
+            </button>
+        </header>
+
+        <div class="search-container">
+            <input
+                type="search"
+                id="clientsSearch"
+                placeholder="ابحث عن عميل..."
+                autocomplete="off"
+            >
+        </div>
+
+        <button id="openAddClientBtn" class="primary-btn" type="button">
+            ＋ إضافة عميل جديد
+        </button>
+
+        <div id="clientsList" class="list-container">
+            <p class="empty-state">لا يوجد عملاء حتى الآن.</p>
+        </div>
+
+    </section>
+
+
+    <!-- APPOINTMENTS SCREEN -->
+    <section id="appointmentsScreen" class="screen">
+
+        <header class="page-header">
+            <div>
+                <h1>المواعيد</h1>
+                <p>إدارة مواعيد الحلاقة</p>
+            </div>
+
+            <button id="backFromAppointmentsBtn" class="icon-btn"
+                    type="button" aria-label="رجوع">
+                ←
+            </button>
+        </header>
+
+        <div class="filter-container">
+            <label for="appointmentsFilter">عرض المواعيد</label>
+
+            <select id="appointmentsFilter">
+                <option value="all">جميع المواعيد</option>
+                <option value="today">مواعيد اليوم</option>
+                <option value="upcoming">المواعيد القادمة</option>
+                <option value="completed">المواعيد المكتملة</option>
+                <option value="cancelled">المواعيد الملغاة</option>
+            </select>
+        </div>
+
+        <button id="openAddAppointmentBtn" class="primary-btn" type="button">
+            ＋ إضافة موعد جديد
+        </button>
+
+        <div id="appointmentsList" class="list-container">
+            <p class="empty-state">لا توجد مواعيد حتى الآن.</p>
+        </div>
+
+    </section>
+
+
+    <!-- ADD CLIENT SCREEN -->
+    <section id="addClientScreen" class="screen">
+
+        <header class="page-header">
+            <div>
+                <h1>إضافة عميل</h1>
+                <p>أدخل معلومات العميل الجديد</p>
+            </div>
+
+            <button id="cancelAddClientBtn" class="icon-btn" type="button"
+                    aria-label="إلغاء">
+                ✕
+            </button>
+        </header>
+
+        <div class="form-card">
+
+            <div class="form-group">
+                <label for="clientNameInput">اسم العميل *</label>
+                <input
+                    type="text"
+                    id="clientNameInput"
+                    placeholder="اسم العميل"
+                    autocomplete="name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="clientPhoneInput">رقم الهاتف</label>
+                <input
+                    type="tel"
+                    id="clientPhoneInput"
+                    placeholder="رقم الهاتف"
+                    autocomplete="tel"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="clientNotesInput">ملاحظات</label>
+                <textarea
+                    id="clientNotesInput"
+                    rows="4"
+                    placeholder="ملاحظات إضافية..."
+                ></textarea>
+            </div>
+
+            <div id="clientFormMessage" class="message"
+                 aria-live="polite"></div>
+
+            <button id="saveClientBtn" class="primary-btn" type="button">
+                حفظ العميل
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADD APPOINTMENT SCREEN -->
+    <section id="addAppointmentScreen" class="screen">
+
+        <header class="page-header">
+            <div>
+                <h1>إضافة موعد</h1>
+                <p>أدخل تفاصيل الموعد الجديد</p>
+            </div>
+
+            <button id="cancelAddAppointmentBtn" class="icon-btn"
+                    type="button" aria-label="إلغاء">
+                ✕
+            </button>
+        </header>
+
+        <div class="form-card">
+
+            <div class="form-group">
+                <label for="appointmentClientNameInput">اسم العميل *</label>
+                <input
+                    type="text"
+                    id="appointmentClientNameInput"
+                    placeholder="اسم العميل"
+                    list="appointmentClientsOptions"
+                    autocomplete="off"
+                >
+
+                <datalist id="appointmentClientsOptions"></datalist>
+            </div>
+
+            <div class="form-group">
+                <label for="appointmentPhoneInput">رقم الهاتف</label>
+                <input
+                    type="tel"
+                    id="appointmentPhoneInput"
+                    placeholder="رقم الهاتف"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="appointmentDateInput">التاريخ *</label>
+                <input
+                    type="date"
+                    id="appointmentDateInput"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="appointmentTimeInput">الوقت *</label>
+                <input
+                    type="time"
+                    id="appointmentTimeInput"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="appointmentServiceInput">الخدمة</label>
+                <select id="appointmentServiceInput">
+                    <option value="">اختر الخدمة</option>
+                    <option value="Haircut">حلاقة الشعر</option>
+                    <option value="Beard">حلاقة اللحية</option>
+                    <option value="Haircut & Beard">الشعر واللحية</option>
+                    <option value="Other">خدمة أخرى</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="appointmentNotesInput">ملاحظات</label>
+                <textarea
+                    id="appointmentNotesInput"
+                    rows="4"
+                    placeholder="ملاحظات إضافية..."
+                ></textarea>
+            </div>
+
+            <div id="appointmentFormMessage" class="message"
+                 aria-live="polite"></div>
+
+            <button id="saveAppointmentBtn" class="primary-btn"
+                    type="button">
+                حفظ الموعد
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROFILE SCREEN -->
+    <section id="profileScreen" class="screen">
+
+        <header class="page-header">
+            <div>
+                <h1>الملف الشخصي</h1>
+                <p>معلومات حسابك</p>
+            </div>
+
+            <button id="backFromProfileBtn" class="icon-btn" type="button"
+                    aria-label="رجوع">
+                ←
+            </button>
+        </header>
+
+        <div class="profile-card card">
+            <div class="profile-avatar">👤</div>
+
+            <h2 id="profileDisplayName">Barber</h2>
+            <p id="profileEmail"></p>
+            <p id="profileAccountMode"></p>
+        </div>
+
+        <div class="profile-actions">
+
+            <button id="exportDataBtn" class="secondary-btn" type="button">
+                تصدير نسخة احتياطية
+            </button>
+
+            <button id="importDataBtn" class="secondary-btn" type="button">
+                استيراد نسخة احتياطية
+            </button>
+
+            <input
+                type="file"
+                id="importDataFile"
+                accept=".json,application/json"
+                style="display:none;"
+            >
+
+            <button id="logoutBtn" class="danger-btn" type="button">
+                تسجيل الخروج
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav id="bottomNavigation" class="bottom-nav">
+
+        <button id="homeNavBtn" class="nav-btn active" type="button">
+            <span class="nav-icon">⌂</span>
+            <span>الرئيسية</span>
+        </button>
+
+        <button id="clientsNavBtn" class="nav-btn" type="button">
+            <span class="nav-icon">👥</span>
+            <span>العملاء</span>
+        </button>
+
+        <button id="appointmentsNavBtn" class="nav-btn" type="button">
+            <span class="nav-icon">📅</span>
+            <span>المواعيد</span>
+        </button>
+
     </nav>
 
 </div>
 
-<!-- LOGIN AND PASSWORD RECOVERY -->
 
-<div class="container hidden" id="authContainer">
+<!-- LOGIN / PASSWORD RECOVERY CONTAINER -->
+<div id="authContainer" class="auth-container" style="display:none;">
 
-    <div class="logo">BarberBook</div>
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="screen">
 
-    <div class="subtitle">
-        إدارة مواعيد صالون الحلاقة بسهولة
-    </div>
+        <div class="auth-card">
 
-    <div class="card">
-
-        <section id="loginSection" class="hidden">
-            <h2>تسجيل الدخول</h2>
-
-            <label for="email">البريد الإلكتروني</label>
-            <input id="email" type="email" placeholder="Email">
-
-            <label for="password">كلمة المرور</label>
-
-            <div class="password-wrap">
-                <input id="password"
-                    type="password"
-                    placeholder="Password">
-
-                <button type="button" id="togglePassword">
-                    👁
-                </button>
+            <div class="auth-header">
+                <h2>تسجيل الدخول</h2>
+                <p>أدخل بيانات حسابك للمتابعة</p>
             </div>
 
-            <button id="loginButton">
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@email.com"
+                    autocomplete="email"
+                >
+            </div>
+
+            <div class="form-group password-group">
+                <label for="password">كلمة المرور</label>
+
+                <div class="password-input-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="كلمة المرور"
+                        autocomplete="current-password"
+                    >
+
+                    <button id="togglePassword" class="password-toggle"
+                            type="button" aria-label="إظهار كلمة المرور">
+                        👁
+                    </button>
+                </div>
+            </div>
+
+            <button id="forgotLink" class="text-btn" type="button">
+                نسيت كلمة المرور؟
+            </button>
+
+            <div id="message" class="message" aria-live="polite"></div>
+
+            <button id="loginButton" class="primary-btn" type="button">
                 تسجيل الدخول
             </button>
 
-            <button id="backFromLoginBtn" class="secondary-btn auth-back">
-                BACK — رجوع
+            <button id="backFromLoginBtn" class="secondary-btn"
+                    type="button">
+                رجوع
             </button>
 
-            <div id="message" aria-live="polite"></div>
+        </div>
 
-            <span class="link" id="forgotLink">
-                نسيت كلمة المرور؟
-            </span>
-        </section>
+    </section>
 
-        <section id="forgotSection" class="hidden">
-            <h2>استعادة كلمة المرور</h2>
 
-            <label for="resetEmail">البريد الإلكتروني</label>
-            <input id="resetEmail" type="email" placeholder="Email">
+    <!-- FORGOT PASSWORD SECTION -->
+    <section id="forgotSection" class="screen">
 
-            <button id="sendResetButton">
+        <div class="auth-card">
+
+            <div class="auth-header">
+                <h2>استعادة كلمة المرور</h2>
+                <p>أدخل بريدك الإلكتروني لإرسال رابط الاستعادة</p>
+            </div>
+
+            <div class="form-group">
+                <label for="resetEmail">البريد الإلكتروني</label>
+                <input
+                    type="email"
+                    id="resetEmail"
+                    placeholder="example@email.com"
+                    autocomplete="email"
+                >
+            </div>
+
+            <div id="resetMessage" class="message"
+                 aria-live="polite"></div>
+
+            <button id="sendResetButton" class="primary-btn" type="button">
                 إرسال رابط الاستعادة
             </button>
 
-            <button id="backFromForgotBtn" class="secondary-btn auth-back">
-                BACK — رجوع
+            <button id="backFromForgotBtn" class="secondary-btn"
+                    type="button">
+                رجوع
             </button>
 
-            <span class="link" id="backToLogin">
+            <button id="backToLogin" class="text-btn" type="button">
                 العودة إلى تسجيل الدخول
-            </span>
-        </section>
+            </button>
 
-        <section id="newPasswordSection" class="hidden">
-            <h2>إنشاء كلمة مرور جديدة</h2>
+        </div>
 
-            <label for="newPassword">كلمة المرور الجديدة</label>
-            <input id="newPassword"
-                type="password"
-                placeholder="New password">
+    </section>
 
-            <label for="confirmPassword">تأكيد كلمة المرور</label>
-            <input id="confirmPassword"
-                type="password"
-                placeholder="Confirm password">
 
-            <button id="savePasswordButton">
+    <!-- NEW PASSWORD SECTION -->
+    <section id="newPasswordSection" class="screen">
+
+        <div class="auth-card">
+
+            <div class="auth-header">
+                <h2>كلمة مرور جديدة</h2>
+                <p>اختر كلمة مرور جديدة لحسابك</p>
+            </div>
+
+            <div class="form-group">
+                <label for="newPassword">كلمة المرور الجديدة</label>
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="كلمة المرور الجديدة"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">تأكيد كلمة المرور</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="أعد إدخال كلمة المرور"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <div id="newPasswordMessage" class="message"
+                 aria-live="polite"></div>
+
+            <button id="savePasswordButton" class="primary-btn"
+                    type="button">
                 حفظ كلمة المرور
             </button>
-        </section>
 
-    </div>
+        </div>
+
+    </section>
+
 </div>
+
+<!-- END OF PART 1.2 -->
+
+    <!-- =========================================
+     PART 2.1 — CORE JAVASCRIPT
+========================================= -->
+
 <script>
+"use strict";
+
+/* =========================================
+   1. SUPABASE CONFIGURATION
+========================================= */
+
 const SUPABASE_URL = "https://dhedchrbvlvmaxlpasti.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_TEz_vbyY4cNn-_Vi9fwwEw_O19QAjwI";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+let supabaseClient = null;
 
-// Main screens
-const screenIds = [
-    "welcomeScreen",
-    "modeScreen",
-    "accountChoiceScreen",
-    "dashboardScreen"
+if (window.supabase && window.supabase.createClient) {
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+}
+
+
+/* =========================================
+   2. APPLICATION STATE
+========================================= */
+
+const STORAGE_KEYS = {
+    clients: "barberbook_clients",
+    appointments: "barberbook_appointments",
+    mode: "barberbook_mode",
+    barber: "barberbook_barber"
+};
+
+let appMode = localStorage.getItem(STORAGE_KEYS.mode) || null;
+
+let currentBarber = null;
+
+try {
+    currentBarber = JSON.parse(
+        localStorage.getItem(STORAGE_KEYS.barber) || "null"
+    );
+} catch (error) {
+    currentBarber = null;
+}
+
+let clients = [];
+let appointments = [];
+
+let currentScreen = "welcomeScreen";
+let navigationHistory = ["welcomeScreen"];
+
+let isSaving = false;
+
+
+/* =========================================
+   3. GENERAL HELPERS
+========================================= */
+
+function getElement(id) {
+    return document.getElementById(id);
+}
+
+function getValue(id) {
+    const element = getElement(id);
+    return element ? element.value.trim() : "";
+}
+
+function setValue(id, value) {
+    const element = getElement(id);
+
+    if (element) {
+        element.value = value ?? "";
+    }
+}
+
+function setText(id, value) {
+    const element = getElement(id);
+
+    if (element) {
+        element.textContent = value ?? "";
+    }
+}
+
+function showMessage(id, message, type = "error") {
+    const element = getElement(id);
+
+    if (!element) return;
+
+    element.textContent = message;
+    element.className = "message " + type;
+    element.style.display = "block";
+}
+
+function clearMessage(id) {
+    const element = getElement(id);
+
+    if (!element) return;
+
+    element.textContent = "";
+    element.className = "message";
+    element.style.display = "none";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+    });
+}
+
+function generateId() {
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now().toString(36) +
+        Math.random().toString(36).substring(2);
+}
+
+function todayDate() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function formatDate(dateString) {
+    if (!dateString) return "";
+
+    const parts = dateString.split("-");
+
+    if (parts.length !== 3) return dateString;
+
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function formatTime(timeString) {
+    if (!timeString) return "";
+
+    return timeString.substring(0, 5);
+}
+
+function showButtonLoading(button, loadingText) {
+    if (!button) return;
+
+    button.dataset.originalText = button.textContent;
+    button.textContent = loadingText;
+    button.disabled = true;
+}
+
+function hideButtonLoading(button) {
+    if (!button) return;
+
+    button.textContent =
+        button.dataset.originalText || button.textContent;
+
+    button.disabled = false;
+}
+
+
+/* =========================================
+   4. SCREEN MANAGEMENT
+========================================= */
+
+const APP_SCREENS = [
+    "dashboardScreen",
+    "clientsScreen",
+    "appointmentsScreen",
+    "addClientScreen",
+    "addAppointmentScreen",
+    "profileScreen"
 ];
 
-// Authentication sections
-const authSectionIds = [
-    "signUpSection",
+const AUTH_SCREENS = [
     "loginSection",
     "forgotSection",
     "newPasswordSection"
 ];
 
-let currentView = null;
-let viewStack = [];
+const PUBLIC_SCREENS = [
+    "welcomeScreen",
+    "modeScreen",
+    "accountChoiceScreen",
+    "signUpScreen"
+];
 
-// Show one screen or authentication section
-function renderView(id) {
-    screenIds.forEach(screenId => {
-        const screen = document.getElementById(screenId);
-        if (screen) screen.style.display = "none";
+function getScreenGroup(screenId) {
+    if (APP_SCREENS.includes(screenId)) {
+        return "app";
+    }
+
+    if (AUTH_SCREENS.includes(screenId)) {
+        return "auth";
+    }
+
+    return "public";
+}
+
+function displayScreen(screenId) {
+    const target = getElement(screenId);
+
+    if (!target) {
+        console.error("Screen not found:", screenId);
+        return;
+    }
+
+    document.querySelectorAll(".screen").forEach(function(screen) {
+        screen.classList.remove("active");
     });
 
-    const authContainer = document.getElementById("authContainer");
+    target.classList.add("active");
+
+    const group = getScreenGroup(screenId);
+
+    const appShell = getElement("appShell");
+    const authContainer = getElement("authContainer");
+
+    if (appShell) {
+        appShell.style.display = group === "app" ? "block" : "none";
+    }
 
     if (authContainer) {
-        authContainer.classList.add("hidden");
+        authContainer.style.display = group === "auth" ? "block" : "none";
     }
 
-    authSectionIds.forEach(sectionId => {
-        const section = document.getElementById(sectionId);
-        if (section) section.classList.add("hidden");
+    currentScreen = screenId;
+
+    updateBottomNavigation(screenId);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
     });
-
-    const message = document.getElementById("message");
-    if (message) {
-        message.textContent = "";
-        message.style.color = "#ff6b6b";
-    }
-
-    if (screenIds.includes(id)) {
-        const screen = document.getElementById(id);
-
-        if (screen) {
-            screen.style.display = "flex";
-        }
-    } else if (authSectionIds.includes(id)) {
-        if (authContainer) {
-            authContainer.classList.remove("hidden");
-        }
-
-        const section = document.getElementById(id);
-
-        if (section) {
-            section.classList.remove("hidden");
-        }
-    }
-
-    currentView = id;
 }
 
-// Navigate forward
-function navigateTo(id) {
-    if (!id || id === currentView) return;
-
-    if (currentView) {
-        viewStack.push(currentView);
+function navigateTo(screenId, addHistory = true) {
+    if (!getElement(screenId)) {
+        console.error("Cannot navigate to missing screen:", screenId);
+        return;
     }
 
-    renderView(id);
+    if (addHistory && screenId !== currentScreen) {
+        navigationHistory.push(screenId);
 
-    history.pushState(
-        { barberBook: true, screen: id },
-        "",
-        "#" + id
-    );
+        history.pushState(
+            { screen: screenId },
+            "",
+            "#" + screenId
+        );
+    }
+
+    displayScreen(screenId);
 }
 
-// Replace current screen without adding another history entry
-function replaceView(id) {
-    viewStack = [];
-    renderView(id);
-
-    history.replaceState(
-        { barberBook: true, screen: id },
-        "",
-        "#" + id
-    );
-}
-
-// Go back using browser history
 function goBack() {
-    if (viewStack.length > 0) {
-        const previousView = viewStack.pop();
-        renderView(previousView);
-
-        history.replaceState(
-            { barberBook: true, screen: previousView },
-            "",
-            "#" + previousView
-        );
-    } else {
-        renderView("welcomeScreen");
-
-        history.replaceState(
-            { barberBook: true, screen: "welcomeScreen" },
-            "",
-            "#welcomeScreen"
-        );
-    }
-}
-
-// Handle Android and browser Back buttons
-window.addEventListener("popstate", function(event) {
-    if (viewStack.length > 0) {
-        viewStack.pop();
-    }
-
-    if (event.state && event.state.barberBook) {
-        renderView(event.state.screen);
-    } else if (viewStack.length > 0) {
-        renderView(viewStack[viewStack.length - 1]);
-    } else {
-        renderView("welcomeScreen");
-    }
-});
-
-// Navigation buttons
-document.getElementById("getStartedBtn").addEventListener("click", function() {
-    navigateTo("modeScreen");
-});
-
-document.getElementById("offlineBtn").addEventListener("click", function() {
-    localStorage.setItem("barberbook_mode", "offline");
-    replaceView("dashboardScreen");
-});
-
-document.getElementById("onlineBtn").addEventListener("click", function() {
-    localStorage.setItem("barberbook_mode", "online");
-    navigateTo("accountChoiceScreen");
-});
-
-document.getElementById("signInBtn").addEventListener("click", function() {
-    navigateTo("loginSection");
-});
-
-document.getElementById("signUpBtn").addEventListener("click", function() {
-    navigateTo("signUpSection");
-});
-
-document.getElementById("backToModeBtn").addEventListener("click", goBack);
-document.getElementById("backToAccountBtn").addEventListener("click", goBack);
-document.getElementById("backToLoginBtn").addEventListener("click", goBack);
-
-
-// Show messages
-function showMessage(text, color = "#ff6b6b") {
-    const message = document.getElementById("message");
-
-    if (message) {
-        message.textContent = text;
-        message.style.color = color;
-    }
-}
-
-// Sign up
-document.getElementById("signUpSubmitBtn").addEventListener("click", async function() {
-    const name = document.getElementById("signUpName").value.trim();
-    const email = document.getElementById("signUpEmail").value.trim();
-    const password = document.getElementById("signUpPassword").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-
-    if (!name || !email || !password || !confirmPassword) {
-        showMessage("Please fill in all fields.");
-        return;
-    }
-
-    if (name.length < 2) {
-        showMessage("Name must contain at least 2 characters.");
-        return;
-    }
-
-    if (password.length < 6) {
-        showMessage("Password must contain at least 6 characters.");
-        return;
-    }
-
-    if (password !== confirmPassword) {
-        showMessage("Passwords do not match.");
-        return;
-    }
-
-    const button = this;
-    button.disabled = true;
-    button.textContent = "Creating account...";
-
-    try {
-        const { data, error } = await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
-            options: {
-                data: {
-                    display_name: name
-                }
-            }
-        });
-
-        if (error) throw error;
-
-        if (data.session && data.user) {
-            const { error: profileError } = await supabaseClient
-                .from("barbers")
-                .insert({
-                    id: data.user.id,
-                    display_name: name,
-                    email: email
-                });
-
-            if (profileError) {
-                console.error("Profile creation error:", profileError);
-            }
-
-            localStorage.setItem("barberbook_mode", "online");
-            replaceView("dashboardScreen");
-        } else {
-            showMessage(
-                "Account created! Please check your email to confirm your account.",
-                "#d4af37"
-            );
-        }
-
-    } catch (error) {
-        showMessage(error.message || "Could not create account.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Create Account";
-    }
-});
-
-// Login
-document.getElementById("loginBtn").addEventListener("click", async function() {
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    if (!email || !password) {
-        showMessage("Please enter your email and password.");
-        return;
-    }
-
-    const button = this;
-    button.disabled = true;
-    button.textContent = "Logging in...";
-
-    try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
-
-        if (error) throw error;
-
-        if (data.user) {
-            const { data: profile, error: profileError } = await supabaseClient
-                .from("barbers")
-                .select("id")
-                .eq("id", data.user.id)
-                .maybeSingle();
-
-            if (profileError) {
-                console.error("Profile lookup error:", profileError);
-            }
-
-            if (!profile) {
-                const displayName =
-                    data.user.user_metadata?.display_name ||
-                    email.split("@")[0];
-
-                const { error: insertError } = await supabaseClient
-                    .from("barbers")
-                    .insert({
-                        id: data.user.id,
-                        display_name: displayName,
-                        email: email
-                    });
-
-                if (insertError) {
-                    console.error("Profile creation error:", insertError);
-                }
-            }
-
-            localStorage.setItem("barberbook_mode", "online");
-            replaceView("dashboardScreen");
-        }
-
-    } catch (error) {
-        showMessage(error.message || "Login failed.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Log In";
-    }
-});
-   // Password visibility toggle
-document.getElementById("togglePassword").addEventListener("click", function() {
-    const passwordInput = document.getElementById("loginPassword");
-
-    if (passwordInput.type === "password") {
-        passwordInput.type = "text";
-        this.textContent = "🙈";
-    } else {
-        passwordInput.type = "password";
-        this.textContent = "👁";
-    }
-});
-
-// Forgot password
-document.getElementById("forgotLink").addEventListener("click", function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("loginEmail").value.trim();
-
-    if (email) {
-        document.getElementById("resetEmail").value = email;
-    }
-
-    navigateTo("forgotSection");
-});
-
-// Send password reset email
-document.getElementById("sendResetBtn").addEventListener("click", async function() {
-    const email = document.getElementById("resetEmail").value.trim();
-
-    if (!email) {
-        alert("Please enter your email address.");
-        return;
-    }
-
-    const button = this;
-    button.disabled = true;
-    button.textContent = "Sending...";
-
-    try {
-        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-            redirectTo: window.location.origin
-        });
-
-        if (error) throw error;
-
-        alert("Password reset email sent. Please check your inbox.");
-        goBack();
-
-    } catch (error) {
-        alert(error.message || "Could not send reset email.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Send Reset Email";
-    }
-});
-
-// Save new password
-document.getElementById("saveNewPasswordBtn").addEventListener("click", async function() {
-    const password = document.getElementById("newPassword").value;
-    const confirmPassword = document.getElementById("confirmNewPassword").value;
-
-    if (!password || !confirmPassword) {
-        alert("Please fill in both password fields.");
-        return;
-    }
-
-    if (password.length < 6) {
-        alert("Password must contain at least 6 characters.");
-        return;
-    }
-
-    if (password !== confirmPassword) {
-        alert("Passwords do not match.");
-        return;
-    }
-
-    const button = this;
-    button.disabled = true;
-    button.textContent = "Saving...";
-
-    try {
-        const { error } = await supabaseClient.auth.updateUser({
-            password: password
-        });
-
-        if (error) throw error;
-
-        alert("Your password has been updated successfully.");
-
-        document.getElementById("newPassword").value = "";
-        document.getElementById("confirmNewPassword").value = "";
-
-        replaceView("loginSection");
-
-    } catch (error) {
-        alert(error.message || "Could not update password.");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Save New Password";
-    }
-});
-
-// Profile / logout
-document.getElementById("profileBtn").addEventListener("click", async function() {
-    const mode = localStorage.getItem("barberbook_mode");
-
-    if (mode === "offline") {
-        navigateTo("accountChoiceScreen");
-        return;
-    }
-
-    const { data } = await supabaseClient.auth.getSession();
-
-    if (!data.session) {
-        navigateTo("accountChoiceScreen");
-        return;
-    }
-
-    const shouldLogout = confirm("Do you want to log out?");
-
-    if (!shouldLogout) return;
-
-    try {
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) throw error;
-
-        localStorage.removeItem("barberbook_mode");
-        replaceView("accountChoiceScreen");
-
-    } catch (error) {
-        alert(error.message || "Could not log out.");
-    }
-});
-
-// Handle password recovery links from Supabase
-supabaseClient.auth.onAuthStateChange((event) => {
-    if (event === "PASSWORD_RECOVERY") {
-<script>
-const SUPABASE_URL = "https://dhedchrbvlvmaxlpasti.supabase.co";
-const SUPABASE_KEY = "sb_publishable_TEz_vbyY4cNn-_Vi9fwwEw_O19QAjwI";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-// App screens
-const screenIds = [
-    "welcomeScreen",
-    "modeScreen",
-    "accountChoiceScreen",
-    "signUpScreen",
-    "dashboardScreen"
-];
-
-// Authentication sections
-const authSectionIds = [
-    "loginSection",
-    "forgotSection",
-    "newPasswordSection"
-];
-
-let currentView = null;
-let viewStack = [];
-
-// Display a screen
-function renderView(id) {
-    screenIds.forEach(screenId => {
-        const element = document.getElementById(screenId);
-        if (element) element.style.display = "none";
-    });
-
-    const authContainer = document.getElementById("authContainer");
-
-    if (authContainer) {
-        authContainer.classList.add("hidden");
-    }
-
-    authSectionIds.forEach(sectionId => {
-        const element = document.getElementById(sectionId);
-        if (element) element.classList.add("hidden");
-    });
-
-    const message = document.getElementById("message");
-
-    if (message) {
-        message.textContent = "";
-    }
-
-    if (screenIds.includes(id)) {
-        const element = document.getElementById(id);
-        if (element) element.style.display = "flex";
-    } else if (authSectionIds.includes(id)) {
-        if (authContainer) authContainer.classList.remove("hidden");
-
-        const element = document.getElementById(id);
-        if (element) element.classList.remove("hidden");
-    }
-
-    currentView = id;
-}
-
-// Navigate to another screen
-function navigateTo(id) {
-    if (!id || id === currentView) return;
-
-    if (currentView) {
-        viewStack.push(currentView);
-    }
-
-    renderView(id);
-
-    history.pushState(
-        { barberBook: true, screen: id },
-        "",
-        "#" + id
-    );
-}
-
-// Replace the current screen
-function replaceView(id) {
-    viewStack = [];
-    renderView(id);
-
-    history.replaceState(
-        { barberBook: true, screen: id },
-        "",
-        "#" + id
-    );
-}
-
-// Back button
-function goBack(fallback = "welcomeScreen") {
-    if (viewStack.length > 0) {
+    if (navigationHistory.length > 1) {
         history.back();
-    } else {
-        replaceView(fallback);
+        return;
+    }
+
+    const fallbackScreens = {
+        signUpScreen: "accountChoiceScreen",
+        loginSection: "accountChoiceScreen",
+        forgotSection: "loginSection",
+        clientsScreen: "dashboardScreen",
+        appointmentsScreen: "dashboardScreen",
+        addClientScreen: "clientsScreen",
+        addAppointmentScreen: "appointmentsScreen",
+        profileScreen: "dashboardScreen"
+    };
+
+    const fallback = fallbackScreens[currentScreen];
+
+    if (fallback) {
+        navigateTo(fallback);
     }
 }
 
-// Android and browser Back button support
 window.addEventListener("popstate", function(event) {
-    if (viewStack.length > 0) {
-        viewStack.pop();
+    if (navigationHistory.length > 1) {
+        navigationHistory.pop();
     }
 
-    if (event.state && event.state.barberBook) {
-        renderView(event.state.screen);
-    } else {
-        renderView(
-            viewStack.length > 0
-                ? viewStack[viewStack.length - 1]
-                : "welcomeScreen"
-        );
-    }
+    const previousScreen =
+        navigationHistory[navigationHistory.length - 1] ||
+        "welcomeScreen";
+
+    displayScreen(previousScreen);
 });
 
-// Welcome screen
-document.getElementById("getStartedBtn").addEventListener("click", function() {
+function updateBottomNavigation(screenId) {
+    const navButtons = [
+        "homeNavBtn",
+        "clientsNavBtn",
+        "appointmentsNavBtn"
+    ];
+
+    navButtons.forEach(function(id) {
+        const button = getElement(id);
+
+        if (button) {
+            button.classList.remove("active");
+        }
+    });
+
+    let activeButton = null;
+
+    if (screenId === "dashboardScreen") {
+        activeButton = "homeNavBtn";
+    } else if (
+        screenId === "clientsScreen" ||
+        screenId === "addClientScreen"
+    ) {
+        activeButton = "clientsNavBtn";
+    } else if (
+        screenId === "appointmentsScreen" ||
+        screenId === "addAppointmentScreen"
+    ) {
+        activeButton = "appointmentsNavBtn";
+    }
+
+    if (activeButton && getElement(activeButton)) {
+        getElement(activeButton).classList.add("active");
+    }
+}
+
+
+/* =========================================
+   5. LOCAL STORAGE
+========================================= */
+
+function loadLocalData() {
+    try {
+        clients = JSON.parse(
+            localStorage.getItem(STORAGE_KEYS.clients) || "[]"
+        );
+
+        appointments = JSON.parse(
+            localStorage.getItem(STORAGE_KEYS.appointments) || "[]"
+        );
+
+        if (!Array.isArray(clients)) clients = [];
+        if (!Array.isArray(appointments)) appointments = [];
+
+    } catch (error) {
+        console.error("Error loading local data:", error);
+
+        clients = [];
+        appointments = [];
+    }
+}
+
+function saveLocalClients() {
+    localStorage.setItem(
+        STORAGE_KEYS.clients,
+        JSON.stringify(clients)
+    );
+}
+
+function saveLocalAppointments() {
+    localStorage.setItem(
+        STORAGE_KEYS.appointments,
+        JSON.stringify(appointments)
+    );
+}
+
+function saveLocalBarber(barber) {
+    currentBarber = barber;
+
+    localStorage.setItem(
+        STORAGE_KEYS.barber,
+        JSON.stringify(barber)
+    );
+}
+
+function saveAppMode(mode) {
+    appMode = mode;
+
+    localStorage.setItem(
+        STORAGE_KEYS.mode,
+        mode
+    );
+}
+
+
+/* =========================================
+   6. DATABASE FUNCTIONS
+========================================= */
+
+async function databaseGetClients() {
+
+    if (appMode === "offline") {
+        return clients;
+    }
+
+    if (!supabaseClient || !currentBarber) {
+        throw new Error("لم يتم الاتصال بالحساب.");
+    }
+
+    const { data, error } = await supabaseClient
+        .from("clients")
+        .select("*")
+        .eq("barber_id", currentBarber.id)
+        .order("name", { ascending: true });
+
+    if (error) throw error;
+
+    clients = data || [];
+
+    return clients;
+}
+
+
+async function databaseGetAppointments() {
+
+    if (appMode === "offline") {
+        return appointments;
+    }
+
+    if (!supabaseClient || !currentBarber) {
+        throw new Error("لم يتم الاتصال بالحساب.");
+    }
+
+    const { data, error } = await supabaseClient
+        .from("appointments")
+        .select("*")
+        .eq("barber_id", currentBarber.id)
+        .order("appointment_date", { ascending: true });
+
+    if (error) throw error;
+
+    appointments = data || [];
+
+    return appointments;
+}
+
+
+async function databaseAddClient(clientData) {
+
+    if (appMode === "offline") {
+
+        const newClient = {
+            id: generateId(),
+            ...clientData,
+            created_at: new Date().toISOString()
+        };
+
+        clients.push(newClient);
+
+        saveLocalClients();
+
+        return newClient;
+    }
+
+    if (!supabaseClient || !currentBarber) {
+        throw new Error("لم يتم الاتصال بالحساب.");
+    }
+
+    const { data, error } = await supabaseClient
+        .from("clients")
+        .insert([{
+            ...clientData,
+            barber_id: currentBarber.id
+        }])
+        .select()
+        .single();
+
+    if (error) throw error;
+
+    clients.push(data);
+
+    return data;
+}
+
+
+async function databaseAddAppointment(appointmentData) {
+
+    if (appMode === "offline") {
+
+        const newAppointment = {
+            id: generateId(),
+            ...appointmentData,
+            status: "pending",
+            created_at: new Date().toISOString()
+        };
+
+        appointments.push(newAppointment);
+
+        saveLocalAppointments();
+
+        return newAppointment;
+    }
+
+    if (!supabaseClient || !currentBarber) {
+        throw new Error("لم يتم الاتصال بالحساب.");
+    }
+
+    const { data, error } = await supabaseClient
+        .from("appointments")
+        .insert([{
+            ...appointmentData,
+            status: "pending",
+            barber_id: currentBarber.id
+        }])
+        .select()
+        .single();
+
+    if (error) throw error;
+
+    appointments.push(data);
+
+    return data;
+}
+
+
+async function databaseDeleteClient(clientId) {
+
+    if (appMode === "offline") {
+
+        clients = clients.filter(function(client) {
+            return String(client.id) !== String(clientId);
+        });
+
+        saveLocalClients();
+
+        return true;
+    }
+
+    const { error } = await supabaseClient
+        .from("clients")
+        .delete()
+        .eq("id", clientId)
+        .eq("barber_id", currentBarber.id);
+
+    if (error) throw error;
+
+    clients = clients.filter(function(client) {
+        return String(client.id) !== String(clientId);
+    });
+
+    return true;
+}
+
+
+async function databaseDeleteAppointment(appointmentId) {
+
+    if (appMode === "offline") {
+
+        appointments = appointments.filter(function(appointment) {
+            return String(appointment.id) !== String(appointmentId);
+        });
+
+        saveLocalAppointments();
+
+        return true;
+    }
+
+    const { error } = await supabaseClient
+        .from("appointments")
+        .delete()
+        .eq("id", appointmentId)
+        .eq("barber_id", currentBarber.id);
+
+    if (error) throw error;
+
+    appointments = appointments.filter(function(appointment) {
+        return String(appointment.id) !== String(appointmentId);
+    });
+
+    return true;
+}
+
+
+/* =========================================
+   7. LOAD APPLICATION DATA
+========================================= */
+
+async function refreshApplicationData() {
+
+    try {
+        if (appMode === "offline") {
+            loadLocalData();
+        } else {
+            await databaseGetClients();
+            await databaseGetAppointments();
+        }
+
+        renderClients();
+        renderAppointments();
+        renderDashboard();
+
+        updateAppointmentClientOptions();
+
+    } catch (error) {
+        console.error("Data loading error:", error);
+
+        alert(
+            "حدث خطأ أثناء تحميل البيانات: " +
+            (error.message || "خطأ غير معروف")
+        );
+    }
+}
+
+
+/* =========================================
+   8. CLIENT DISPLAY
+========================================= */
+
+function renderClients(searchTerm = "") {
+
+    const container = getElement("clientsList");
+
+    if (!container) return;
+
+    const term = searchTerm.toLowerCase();
+
+    const filteredClients = clients.filter(function(client) {
+
+        const name = String(client.name || "").toLowerCase();
+        const phone = String(client.phone || "").toLowerCase();
+
+        return name.includes(term) || phone.includes(term);
+    });
+
+    if (filteredClients.length === 0) {
+
+        container.innerHTML = `
+            <p class="empty-state">
+                ${term ? "لم يتم العثور على العميل." : "لا يوجد عملاء حتى الآن."}
+            </p>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = filteredClients.map(function(client) {
+
+        return `
+            <div class="list-item">
+                <div class="list-item-info">
+                    <h3>${escapeHTML(client.name)}</h3>
+                    <p>${escapeHTML(client.phone || "لا يوجد رقم هاتف")}</p>
+                    ${
+                        client.notes
+                            ? `<small>${escapeHTML(client.notes)}</small>`
+                            : ""
+                    }
+                </div>
+
+                <button
+                    class="danger-btn delete-client-btn"
+                    type="button"
+                    data-id="${escapeHTML(client.id)}"
+                >
+                    حذف
+                </button>
+            </div>
+        `;
+
+    }).join("");
+}
+
+
+/* =========================================
+   9. APPOINTMENT DISPLAY
+========================================= */
+
+function getAppointmentStatusLabel(status) {
+
+    const labels = {
+        pending: "قيد الانتظار",
+        completed: "مكتمل",
+        cancelled: "ملغى"
+    };
+
+    return labels[status] || "قيد الانتظار";
+}
+
+
+function renderAppointments() {
+
+    const container = getElement("appointmentsList");
+
+    if (!container) return;
+
+    const filter = getValue("appointmentsFilter") || "all";
+
+    const today = todayDate();
+
+    let filteredAppointments = [...appointments];
+
+    if (filter === "today") {
+        filteredAppointments = filteredAppointments.filter(function(item) {
+            return item.appointment_date === today;
+        });
+    }
+
+    if (filter === "upcoming") {
+        filteredAppointments = filteredAppointments.filter(function(item) {
+            return item.appointment_date >= today &&
+                item.status !== "cancelled" &&
+                item.status !== "completed";
+        });
+    }
+
+    if (filter === "completed") {
+        filteredAppointments = filteredAppointments.filter(function(item) {
+            return item.status === "completed";
+        });
+    }
+
+    if (filter === "cancelled") {
+        filteredAppointments = filteredAppointments.filter(function(item) {
+            return item.status === "cancelled";
+        });
+    }
+
+    filteredAppointments.sort(function(a, b) {
+        const dateA = `${a.appointment_date || ""} ${a.appointment_time || ""}`;
+        const dateB = `${b.appointment_date || ""} ${b.appointment_time || ""}`;
+
+        return dateA.localeCompare(dateB);
+    });
+
+    if (filteredAppointments.length === 0) {
+
+        container.innerHTML = `
+            <p class="empty-state">
+                لا توجد مواعيد في هذه القائمة.
+            </p>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = filteredAppointments.map(function(item) {
+
+        return `
+            <div class="list-item appointment-item">
+
+                <div class="list-item-info">
+
+                    <h3>${escapeHTML(item.client_name)}</h3>
+
+                    <p>
+                        ${escapeHTML(formatDate(item.appointment_date))}
+                        -
+                        ${escapeHTML(formatTime(item.appointment_time))}
+                    </p>
+
+                    <p>${escapeHTML(item.phone || "")}</p>
+
+                    <p>${escapeHTML(item.service || "")}</p>
+
+                    <small>
+                        ${escapeHTML(getAppointmentStatusLabel(item.status))}
+                    </small>
+
+                </div>
+
+                <button
+                    class="danger-btn delete-appointment-btn"
+                    type="button"
+                    data-id="${escapeHTML(item.id)}"
+                >
+                    حذف
+                </button>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+
+/* =========================================
+   10. DASHBOARD DISPLAY
+========================================= */
+
+function renderDashboard() {
+
+    setText("dashboardTotalClients", clients.length);
+
+    setText("dashboardTotalAppointments", appointments.length);
+
+    const barberName =
+        currentBarber?.display_name ||
+        currentBarber?.email ||
+        "Barber";
+
+    setText("dashboardBarberName", barberName);
+
+    const today = todayDate();
+
+    const todayItems = appointments.filter(function(item) {
+        return item.appointment_date === today &&
+            item.status !== "cancelled";
+    });
+
+    const upcomingItems = appointments.filter(function(item) {
+        return item.appointment_date > today &&
+            item.status !== "cancelled" &&
+            item.status !== "completed";
+    });
+
+    displayDashboardAppointments(
+        "todayAppointments",
+        todayItems
+    );
+
+    displayDashboardAppointments(
+        "upcomingAppointments",
+        upcomingItems.slice(0, 5)
+    );
+}
+
+
+function displayDashboardAppointments(containerId, items) {
+
+    const container = getElement(containerId);
+
+    if (!container) return;
+
+    if (items.length === 0) {
+
+        container.innerHTML = `
+            <p class="empty-state">
+                لا توجد مواعيد.
+            </p>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = items.map(function(item) {
+
+        return `
+            <div class="list-item">
+
+                <div class="list-item-info">
+
+                    <h3>${escapeHTML(item.client_name)}</h3>
+
+                    <p>
+                        ${escapeHTML(formatDate(item.appointment_date))}
+                        -
+                        ${escapeHTML(formatTime(item.appointment_time))}
+                    </p>
+
+                    <small>${escapeHTML(item.service || "")}</small>
+
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+
+/* =========================================
+   11. APPOINTMENT CLIENT OPTIONS
+========================================= */
+
+function updateAppointmentClientOptions() {
+
+    const datalist = getElement("appointmentClientsOptions");
+
+    if (!datalist) return;
+
+    datalist.innerHTML = clients.map(function(client) {
+
+        return `
+            <option value="${escapeHTML(client.name)}"></option>
+        `;
+
+    }).join("");
+}
+
+
+/* =========================================
+   END OF PART 2.1
+   PART 2.2 CONTINUES BELOW
+========================================= */
+
+    /* =========================================
+   12. BUTTON EVENT HELPER
+========================================= */
+
+function onClick(id, callback) {
+    const element = getElement(id);
+
+    if (element) {
+        element.addEventListener("click", callback);
+    } else {
+        console.warn("Button not found:", id);
+    }
+}
+
+
+/* =========================================
+   13. RESET FORMS
+========================================= */
+
+function resetClientForm() {
+    setValue("clientNameInput", "");
+    setValue("clientPhoneInput", "");
+    setValue("clientNotesInput", "");
+
+    clearMessage("clientFormMessage");
+}
+
+function resetAppointmentForm() {
+    setValue("appointmentClientNameInput", "");
+    setValue("appointmentPhoneInput", "");
+    setValue("appointmentDateInput", todayDate());
+    setValue("appointmentTimeInput", "");
+    setValue("appointmentServiceInput", "");
+    setValue("appointmentNotesInput", "");
+
+    clearMessage("appointmentFormMessage");
+}
+
+function resetSignUpForm() {
+    setValue("signUpUsername", "");
+    setValue("signUpEmail", "");
+    setValue("signUpPassword", "");
+    setValue("signUpConfirmPassword", "");
+
+    clearMessage("signUpMessage");
+}
+
+
+/* =========================================
+   14. OPENING AND CLOSING SCREENS
+========================================= */
+
+onClick("getStartedBtn", function() {
     navigateTo("modeScreen");
 });
 
-// Mode selection
-document.getElementById("offlineBtn").addEventListener("click", function() {
-    localStorage.setItem("barberbook_mode", "offline");
-    replaceView("dashboardScreen");
-});
-
-document.getElementById("onlineBtn").addEventListener("click", function() {
-    localStorage.setItem("barberbook_mode", "online");
+onClick("onlineBtn", function() {
+    saveAppMode("online");
     navigateTo("accountChoiceScreen");
 });
 
-// Account choice
-document.getElementById("signUpChoiceBtn").addEventListener("click", function() {
+onClick("offlineBtn", async function() {
+    saveAppMode("offline");
+
+    currentBarber = {
+        id: "offline-user",
+        display_name: "Barber",
+        email: "Offline Account"
+    };
+
+    saveLocalBarber(currentBarber);
+
+    loadLocalData();
+
+    navigationHistory = ["dashboardScreen"];
+
+    displayScreen("dashboardScreen");
+
+    renderClients();
+    renderAppointments();
+    renderDashboard();
+    updateAppointmentClientOptions();
+});
+
+onClick("backToModeBtn", function() {
+    navigateTo("modeScreen");
+});
+
+onClick("signUpChoiceBtn", function() {
+    resetSignUpForm();
     navigateTo("signUpScreen");
 });
 
-document.getElementById("logInChoiceBtn").addEventListener("click", function() {
+onClick("logInChoiceBtn", function() {
+    clearMessage("message");
     navigateTo("loginSection");
 });
 
-// Back buttons
-document.getElementById("backToModeBtn").addEventListener("click", function() {
-    goBack("modeScreen");
+onClick("backToAccountBtn", function() {
+    navigateTo("accountChoiceScreen");
 });
 
-document.getElementById("backToAccountBtn").addEventListener("click", function() {
-    goBack("accountChoiceScreen");
+onClick("backFromLoginBtn", function() {
+    navigateTo("accountChoiceScreen");
 });
 
-document.getElementById("backFromLoginBtn").addEventListener("click", function() {
-    goBack("accountChoiceScreen");
+onClick("backFromClientsBtn", goBack);
+onClick("backFromAppointmentsBtn", goBack);
+onClick("backFromProfileBtn", goBack);
+
+onClick("cancelAddClientBtn", function() {
+    resetClientForm();
+    goBack();
 });
 
-document.getElementById("backFromForgotBtn").addEventListener("click", function() {
-    goBack("loginSection");
+onClick("cancelAddAppointmentBtn", function() {
+    resetAppointmentForm();
+    goBack();
 });
 
-document.getElementById("backToLogin").addEventListener("click", function(event) {
-    event.preventDefault();
-    goBack("loginSection");
+
+/* =========================================
+   15. BOTTOM NAVIGATION
+========================================= */
+
+onClick("homeNavBtn", function() {
+    navigateTo("dashboardScreen");
 });
 
-// Display login message
-function showMessage(text, color = "#ff6b6b") {
-    const message = document.getElementById("message");
+onClick("clientsNavBtn", async function() {
+    await refreshApplicationData();
+    navigateTo("clientsScreen");
+});
 
-    if (message) {
-        message.textContent = text;
-        message.style.color = color;
+onClick("appointmentsNavBtn", async function() {
+    await refreshApplicationData();
+    navigateTo("appointmentsScreen");
+});
+
+
+/* =========================================
+   16. DASHBOARD QUICK ACTIONS
+========================================= */
+
+onClick("addClientBtn", function() {
+    resetClientForm();
+    navigateTo("addClientScreen");
+});
+
+onClick("openAddClientBtn", function() {
+    resetClientForm();
+    navigateTo("addClientScreen");
+});
+
+onClick("addAppointmentBtn", function() {
+    resetAppointmentForm();
+    navigateTo("addAppointmentScreen");
+});
+
+onClick("openAddAppointmentBtn", function() {
+    resetAppointmentForm();
+    navigateTo("addAppointmentScreen");
+});
+
+onClick("viewAllAppointmentsBtn", function() {
+    navigateTo("appointmentsScreen");
+});
+
+
+/* =========================================
+   17. SAVE CLIENT
+========================================= */
+
+onClick("saveClientBtn", async function() {
+
+    if (isSaving) return;
+
+    const name = getValue("clientNameInput");
+    const phone = getValue("clientPhoneInput");
+    const notes = getValue("clientNotesInput");
+
+    if (!name) {
+        showMessage(
+            "clientFormMessage",
+            "يرجى إدخال اسم العميل."
+        );
+        return;
     }
+
+    const button = getElement("saveClientBtn");
+
+    isSaving = true;
+    showButtonLoading(button, "جارٍ الحفظ...");
+
+    try {
+
+        await databaseAddClient({
+            name: name,
+            phone: phone,
+            notes: notes
+        });
+
+        resetClientForm();
+
+        await refreshApplicationData();
+
+        navigateTo("clientsScreen");
+
+        alert("تمت إضافة العميل بنجاح.");
+
+    } catch (error) {
+
+        console.error("Save client error:", error);
+
+        showMessage(
+            "clientFormMessage",
+            error.message || "حدث خطأ أثناء حفظ العميل."
+        );
+
+    } finally {
+
+        isSaving = false;
+        hideButtonLoading(button);
+
+    }
+});
+
+
+/* =========================================
+   18. SAVE APPOINTMENT
+========================================= */
+
+onClick("saveAppointmentBtn", async function() {
+
+    if (isSaving) return;
+
+    const clientName = getValue("appointmentClientNameInput");
+    const phone = getValue("appointmentPhoneInput");
+    const date = getValue("appointmentDateInput");
+    const time = getValue("appointmentTimeInput");
+    const service = getValue("appointmentServiceInput");
+    const notes = getValue("appointmentNotesInput");
+
+    if (!clientName) {
+        showMessage(
+            "appointmentFormMessage",
+            "يرجى إدخال اسم العميل."
+        );
+        return;
+    }
+
+    if (!date || !time) {
+        showMessage(
+            "appointmentFormMessage",
+            "يرجى اختيار تاريخ ووقت الموعد."
+        );
+        return;
+    }
+
+    const button = getElement("saveAppointmentBtn");
+
+    isSaving = true;
+    showButtonLoading(button, "جارٍ الحفظ...");
+
+    try {
+
+        await databaseAddAppointment({
+            client_name: clientName,
+            phone: phone,
+            appointment_date: date,
+            appointment_time: time,
+            service: service,
+            notes: notes
+        });
+
+        resetAppointmentForm();
+
+        await refreshApplicationData();
+
+        navigateTo("appointmentsScreen");
+
+        alert("تمت إضافة الموعد بنجاح.");
+
+    } catch (error) {
+
+        console.error("Save appointment error:", error);
+
+        showMessage(
+            "appointmentFormMessage",
+            error.message || "حدث خطأ أثناء حفظ الموعد."
+        );
+
+    } finally {
+
+        isSaving = false;
+        hideButtonLoading(button);
+
+    }
+});
+
+
+/* =========================================
+   19. CLIENT SEARCH
+========================================= */
+
+const clientsSearchInput = getElement("clientsSearch");
+
+if (clientsSearchInput) {
+
+    clientsSearchInput.addEventListener("input", function() {
+        renderClients(this.value);
+    });
+
 }
 
-// Create account
-document.getElementById("createAccountBtn").addEventListener("click", async function() {
-    const name = document.getElementById("signUpUsername").value.trim();
-    const email = document.getElementById("signUpEmail").value.trim();
-    const password = document.getElementById("signUpPassword").value;
-    const confirmPassword = document.getElementById("signUpConfirmPassword").value;
 
-    if (!name || !email || !password || !confirmPassword) {
-        alert("Please fill in all fields.");
+/* =========================================
+   20. APPOINTMENT FILTER
+========================================= */
+
+const appointmentsFilterInput = getElement("appointmentsFilter");
+
+if (appointmentsFilterInput) {
+
+    appointmentsFilterInput.addEventListener("change", function() {
+        renderAppointments();
+    });
+
+}
+
+
+/* =========================================
+   21. DELETE CLIENT
+========================================= */
+
+const clientsListContainer = getElement("clientsList");
+
+if (clientsListContainer) {
+
+    clientsListContainer.addEventListener("click", async function(event) {
+
+        const button = event.target.closest(".delete-client-btn");
+
+        if (!button) return;
+
+        const clientId = button.dataset.id;
+
+        const confirmed = confirm(
+            "هل أنت متأكد أنك تريد حذف هذا العميل؟"
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+
+        try {
+
+            await databaseDeleteClient(clientId);
+
+            await refreshApplicationData();
+
+            alert("تم حذف العميل بنجاح.");
+
+        } catch (error) {
+
+            console.error("Delete client error:", error);
+
+            alert(
+                error.message || "حدث خطأ أثناء حذف العميل."
+            );
+
+            button.disabled = false;
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   22. DELETE APPOINTMENT
+========================================= */
+
+const appointmentsListContainer = getElement("appointmentsList");
+
+if (appointmentsListContainer) {
+
+    appointmentsListContainer.addEventListener("click", async function(event) {
+
+        const button = event.target.closest(".delete-appointment-btn");
+
+        if (!button) return;
+
+        const appointmentId = button.dataset.id;
+
+        const confirmed = confirm(
+            "هل أنت متأكد أنك تريد حذف هذا الموعد؟"
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+
+        try {
+
+            await databaseDeleteAppointment(appointmentId);
+
+            await refreshApplicationData();
+
+            alert("تم حذف الموعد بنجاح.");
+
+        } catch (error) {
+
+            console.error("Delete appointment error:", error);
+
+            alert(
+                error.message || "حدث خطأ أثناء حذف الموعد."
+            );
+
+            button.disabled = false;
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   23. PROFILE SCREEN
+========================================= */
+
+onClick("profileBtn", function() {
+
+    setText(
+        "profileDisplayName",
+        currentBarber?.display_name || "Barber"
+    );
+
+    setText(
+        "profileEmail",
+        currentBarber?.email || ""
+    );
+
+    setText(
+        "profileAccountMode",
+        appMode === "offline"
+            ? "وضع العمل دون اتصال"
+            : "وضع الحساب الإلكتروني"
+    );
+
+    navigateTo("profileScreen");
+});
+
+
+/* =========================================
+   24. ONLINE SIGN UP
+========================================= */
+
+onClick("createAccountBtn", async function() {
+
+    if (isSaving) return;
+
+    if (!supabaseClient) {
+        showMessage(
+            "signUpMessage",
+            "تعذر الاتصال بالخدمة. يرجى تحديث الصفحة."
+        );
+        return;
+    }
+
+    const username = getValue("signUpUsername");
+    const email = getValue("signUpEmail").toLowerCase();
+    const password = getValue("signUpPassword");
+    const confirmPassword = getValue("signUpConfirmPassword");
+
+    if (username.length < 4) {
+        showMessage(
+            "signUpMessage",
+            "اسم المستخدم يجب أن يحتوي على 4 أحرف على الأقل."
+        );
+        return;
+    }
+
+    if (username.length > 20) {
+        showMessage(
+            "signUpMessage",
+            "اسم المستخدم يجب ألا يتجاوز 20 حرفاً."
+        );
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_\u0600-\u06FF]+$/.test(username)) {
+        showMessage(
+            "signUpMessage",
+            "استخدم الحروف والأرقام والشرطة السفلية فقط في اسم المستخدم."
+        );
+        return;
+    }
+
+    if (!email || !email.includes("@")) {
+        showMessage(
+            "signUpMessage",
+            "يرجى إدخال بريد إلكتروني صحيح."
+        );
         return;
     }
 
     if (password.length < 6) {
-        alert("Password must contain at least 6 characters.");
+        showMessage(
+            "signUpMessage",
+            "كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل."
+        );
         return;
     }
 
     if (password !== confirmPassword) {
-        alert("Passwords do not match.");
+        showMessage(
+            "signUpMessage",
+            "كلمتا المرور غير متطابقتين."
+        );
         return;
     }
 
-    const button = this;
-    button.disabled = true;
-    button.textContent = "Creating account...";
+    const button = getElement("createAccountBtn");
+
+    isSaving = true;
+    showButtonLoading(button, "جارٍ إنشاء الحساب...");
 
     try {
+
+        const { data: existingUsers, error: usernameError } =
+            await supabaseClient
+                .from("barbers")
+                .select("id")
+                .ilike("display_name", username)
+                .limit(1);
+
+        if (usernameError) throw usernameError;
+
+        if (existingUsers && existingUsers.length > 0) {
+            throw new Error("اسم المستخدم مستخدم بالفعل.");
+        }
+
         const { data, error } = await supabaseClient.auth.signUp({
             email: email,
             password: password,
             options: {
                 data: {
-                    display_name: name
+                    display_name: username
                 }
             }
         });
 
         if (error) throw error;
 
-        if (data.session && data.user) {
+        if (!data.user) {
+            throw new Error("تعذر إنشاء الحساب.");
+        }
+
+        const profile = {
+            id: data.user.id,
+            display_name: username,
+            email: email
+        };
+
+        if (data.session) {
+
             const { error: profileError } = await supabaseClient
                 .from("barbers")
-                .insert({
-                    id: data.user.id,
-                    display_name: name,
-                    email: email
-                });
+                .upsert(profile, { onConflict: "id" });
 
-            if (profileError) {
-                console.error("Profile creation error:", profileError);
-            }
+            if (profileError) throw profileError;
 
-            localStorage.setItem("barberbook_mode", "online");
-            replaceView("dashboardScreen");
+            saveLocalBarber(profile);
+
+            alert("تم إنشاء حسابك بنجاح.");
+
+            navigationHistory = ["dashboardScreen"];
+
+            await refreshApplicationData();
+
+            displayScreen("dashboardScreen");
+
         } else {
-            alert("Account created! Please check your email to confirm your account.");
+
+            alert(
+                "تم إنشاء الحساب. يرجى التحقق من بريدك الإلكتروني لتأكيد الحساب، ثم تسجيل الدخول."
+            );
+
             navigateTo("loginSection");
+
         }
 
     } catch (error) {
-        alert(error.message || "Could not create account.");
+
+        console.error("Sign up error:", error);
+
+        showMessage(
+            "signUpMessage",
+            error.message || "حدث خطأ أثناء إنشاء الحساب."
+        );
+
     } finally {
-        button.disabled = false;
-        button.textContent = "Create Account";
+
+        isSaving = false;
+        hideButtonLoading(button);
+
     }
+
 });
 
-// Login
-document.getElementById("loginButton").addEventListener("click", async function() {
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
 
-    if (!email || !password) {
-        showMessage("Please enter your email and password.");
+/* =========================================
+   25. ONLINE LOGIN
+========================================= */
+
+onClick("loginButton", async function() {
+
+    if (isSaving) return;
+
+    if (!supabaseClient) {
+        showMessage(
+            "message",
+            "تعذر الاتصال بالخدمة."
+        );
         return;
     }
 
-    const button = this;
-    button.disabled = true;
-    button.textContent = "Logging in...";
+    const email = getValue("email").toLowerCase();
+    const password = getValue("password");
+
+    if (!email || !password) {
+        showMessage(
+            "message",
+            "يرجى إدخال البريد الإلكتروني وكلمة المرور."
+        );
+        return;
+    }
+
+    const button = getElement("loginButton");
+
+    isSaving = true;
+    showButtonLoading(button, "جارٍ تسجيل الدخول...");
 
     try {
-        const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
+
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
 
         if (error) throw error;
 
-        if (data.user) {
-            const { data: profile, error: profileError } = await supabaseClient
+        const user = data.user;
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
                 .from("barbers")
-                .select("id")
-                .eq("id", data.user.id)
+                .select("*")
+                .eq("id", user.id)
                 .maybeSingle();
 
-            if (profileError) {
-                console.error("Profile lookup error:", profileError);
-            }
+        if (profileError) throw profileError;
 
-            if (!profile) {
-                const displayName =
-                    data.user.user_metadata?.display_name ||
-                    email.split("@")[0];
+        let barberProfile = profile;
 
-                const { error: insertError } = await supabaseClient
-                    .from("barbers")
-                    .insert({
-                        id: data.user.id,
-                        display_name: displayName,
-                        email: email
-                    });
+        if (!barberProfile) {
 
-                if (insertError) {
-                    console.error("Profile creation error:", insertError);
-                }
-            }
+            barberProfile = {
+                id: user.id,
+                display_name:
+                    user.user_metadata?.display_name || "Barber",
+                email: user.email
+            };
 
-            localStorage.setItem("barberbook_mode", "online");
-            replaceView("dashboardScreen");
+            const { error: insertError } = await supabaseClient
+                .from("barbers")
+                .insert(barberProfile);
+
+            if (insertError) throw insertError;
         }
 
+        saveLocalBarber(barberProfile);
+
+        saveAppMode("online");
+
+        navigationHistory = ["dashboardScreen"];
+
+        await refreshApplicationData();
+
+        displayScreen("dashboardScreen");
+
     } catch (error) {
-        showMessage(error.message || "Login failed.");
+
+        console.error("Login error:", error);
+
+        showMessage(
+            "message",
+            error.message || "تعذر تسجيل الدخول."
+        );
+
     } finally {
-        button.disabled = false;
-        button.textContent = "Log In";
+
+        isSaving = false;
+        hideButtonLoading(button);
+
     }
+
 });
 
-// Show / hide password
-document.getElementById("togglePassword").addEventListener("click", function() {
-    const passwordInput = document.getElementById("password");
+
+/* =========================================
+   26. PASSWORD VISIBILITY
+========================================= */
+
+onClick("togglePassword", function() {
+
+    const passwordInput = getElement("password");
+
+    if (!passwordInput) return;
 
     if (passwordInput.type === "password") {
         passwordInput.type = "text";
@@ -1233,162 +3539,475 @@ document.getElementById("togglePassword").addEventListener("click", function() {
         passwordInput.type = "password";
         this.textContent = "👁";
     }
+
 });
 
-// Forgot password
-document.getElementById("forgotLink").addEventListener("click", function(event) {
-    event.preventDefault();
 
-    const email = document.getElementById("email").value.trim();
+/* =========================================
+   27. FORGOT PASSWORD
+========================================= */
 
-    document.getElementById("resetEmail").value = email;
+onClick("forgotLink", function() {
+
+    setValue("resetEmail", getValue("email"));
+
+    clearMessage("resetMessage");
 
     navigateTo("forgotSection");
+
 });
 
-// Send password reset email
-document.getElementById("sendResetButton").addEventListener("click", async function() {
-    const email = document.getElementById("resetEmail").value.trim();
+onClick("backFromForgotBtn", function() {
+    navigateTo("loginSection");
+});
 
-    if (!email) {
-        alert("Please enter your email address.");
+onClick("backToLogin", function() {
+    navigateTo("loginSection");
+});
+
+onClick("sendResetButton", async function() {
+
+    if (!supabaseClient) return;
+
+    const email = getValue("resetEmail").toLowerCase();
+
+    if (!email || !email.includes("@")) {
+        showMessage(
+            "resetMessage",
+            "يرجى إدخال بريد إلكتروني صحيح."
+        );
         return;
     }
 
-    const button = this;
-    button.disabled = true;
-    button.textContent = "Sending...";
+    const button = getElement("sendResetButton");
+
+    showButtonLoading(button, "جارٍ الإرسال...");
 
     try {
-        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-            redirectTo: window.location.origin
-        });
+
+        const { error } = await supabaseClient.auth
+            .resetPasswordForEmail(email, {
+                redirectTo: window.location.origin +
+                    window.location.pathname
+            });
 
         if (error) throw error;
 
-        alert("Password reset email sent. Please check your inbox.");
-        goBack("loginSection");
+        showMessage(
+            "resetMessage",
+            "تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.",
+            "success"
+        );
 
     } catch (error) {
-        alert(error.message || "Could not send reset email.");
+
+        console.error("Password reset error:", error);
+
+        showMessage(
+            "resetMessage",
+            error.message || "تعذر إرسال رابط الاستعادة."
+        );
+
     } finally {
-        button.disabled = false;
-        button.textContent = "Send Reset Email";
+
+        hideButtonLoading(button);
+
     }
+
 });
 
-// Save new password
-document.getElementById("savePasswordButton").addEventListener("click", async function() {
-    const password = document.getElementById("newPassword").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
 
-    if (!password || !confirmPassword) {
-        alert("Please fill in both password fields.");
-        return;
-    }
+/* =========================================
+   28. SAVE NEW PASSWORD
+========================================= */
+
+onClick("savePasswordButton", async function() {
+
+    if (!supabaseClient) return;
+
+    const password = getValue("newPassword");
+    const confirmPassword = getValue("confirmPassword");
 
     if (password.length < 6) {
-        alert("Password must contain at least 6 characters.");
+        showMessage(
+            "newPasswordMessage",
+            "كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل."
+        );
         return;
     }
 
     if (password !== confirmPassword) {
-        alert("Passwords do not match.");
+        showMessage(
+            "newPasswordMessage",
+            "كلمتا المرور غير متطابقتين."
+        );
         return;
     }
 
-    const button = this;
-    button.disabled = true;
-    button.textContent = "Saving...";
+    const button = getElement("savePasswordButton");
+
+    showButtonLoading(button, "جارٍ الحفظ...");
 
     try {
+
         const { error } = await supabaseClient.auth.updateUser({
             password: password
         });
 
         if (error) throw error;
 
-        alert("Your password has been updated successfully.");
+        showMessage(
+            "newPasswordMessage",
+            "تم تحديث كلمة المرور بنجاح.",
+            "success"
+        );
 
-        document.getElementById("newPassword").value = "";
-        document.getElementById("confirmPassword").value = "";
-
-        replaceView("loginSection");
+        setValue("newPassword", "");
+        setValue("confirmPassword", "");
 
     } catch (error) {
-        alert(error.message || "Could not update password.");
+
+        console.error("New password error:", error);
+
+        showMessage(
+            "newPasswordMessage",
+            error.message || "تعذر تحديث كلمة المرور."
+        );
+
     } finally {
-        button.disabled = false;
-        button.textContent = "Save Password";
+
+        hideButtonLoading(button);
+
     }
+
 });
 
-// Profile button
-document.getElementById("profileBtn").addEventListener("click", async function() {
-    const mode = localStorage.getItem("barberbook_mode");
 
-    if (mode === "offline") {
-        navigateTo("accountChoiceScreen");
-        return;
-    }
+/* =========================================
+   29. EXPORT BACKUP
+========================================= */
 
-    const { data } = await supabaseClient.auth.getSession();
+onClick("exportDataBtn", function() {
 
-    if (!data.session) {
-        navigateTo("accountChoiceScreen");
-        return;
-    }
+    const backup = {
+        app: "BarberBook",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        clients: clients,
+        appointments: appointments
+    };
 
-    if (!confirm("Do you want to log out?")) return;
+    const blob = new Blob(
+        [JSON.stringify(backup, null, 2)],
+        { type: "application/json" }
+    );
 
-    try {
-        const { error } = await supabaseClient.auth.signOut();
+    const url = URL.createObjectURL(blob);
 
-        if (error) throw error;
+    const link = document.createElement("a");
 
-        localStorage.removeItem("barberbook_mode");
-        replaceView("accountChoiceScreen");
+    link.href = url;
 
-    } catch (error) {
-        alert(error.message || "Could not log out.");
-    }
+    link.download =
+        "BarberBook-Backup-" + todayDate() + ".json";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+    alert("تم تصدير النسخة الاحتياطية.");
+
 });
 
-// Password recovery
-supabaseClient.auth.onAuthStateChange((event) => {
-    if (event === "PASSWORD_RECOVERY") {
-        navigateTo("newPasswordSection");
+
+/* =========================================
+   30. IMPORT BACKUP
+========================================= */
+
+onClick("importDataBtn", function() {
+
+    const fileInput = getElement("importDataFile");
+
+    if (fileInput) {
+        fileInput.click();
     }
+
 });
 
-// Initialize app
-async function initializeApp() {
-    const savedMode = localStorage.getItem("barberbook_mode");
 
-    if (savedMode === "offline") {
-        replaceView("dashboardScreen");
-        return;
-    }
+const importFileInput = getElement("importDataFile");
 
-    try {
-        const { data, error } = await supabaseClient.auth.getSession();
+if (importFileInput) {
 
-        if (error) throw error;
+    importFileInput.addEventListener("change", async function() {
 
-        if (data.session) {
-            localStorage.setItem("barberbook_mode", "online");
-            replaceView("dashboardScreen");
-        } else {
-            replaceView("welcomeScreen");
+        const file = this.files[0];
+
+        if (!file) return;
+
+        try {
+
+            const text = await file.text();
+
+            const backup = JSON.parse(text);
+
+            if (
+                !backup ||
+                !Array.isArray(backup.clients) ||
+                !Array.isArray(backup.appointments)
+            ) {
+                throw new Error("ملف النسخة الاحتياطية غير صالح.");
+            }
+
+            const confirmed = confirm(
+                "سيتم استبدال البيانات الحالية بالبيانات الموجودة في النسخة الاحتياطية. هل تريد المتابعة؟"
+            );
+
+            if (!confirmed) {
+                this.value = "";
+                return;
+            }
+
+            if (appMode === "offline") {
+
+                clients = backup.clients;
+                appointments = backup.appointments;
+
+                saveLocalClients();
+                saveLocalAppointments();
+
+            } else {
+
+                for (const client of backup.clients) {
+
+                    await databaseAddClient({
+                        name: client.name || "",
+                        phone: client.phone || "",
+                        notes: client.notes || ""
+                    });
+
+                }
+
+                for (const appointment of backup.appointments) {
+
+                    await databaseAddAppointment({
+                        client_name: appointment.client_name || "",
+                        phone: appointment.phone || "",
+                        appointment_date: appointment.appointment_date,
+                        appointment_time: appointment.appointment_time,
+                        service: appointment.service || "",
+                        notes: appointment.notes || ""
+                    });
+
+                }
+
+            }
+
+            await refreshApplicationData();
+
+            alert("تم استيراد البيانات بنجاح.");
+
+        } catch (error) {
+
+            console.error("Import error:", error);
+
+            alert(
+                error.message || "تعذر استيراد النسخة الاحتياطية."
+            );
+
+        } finally {
+
+            this.value = "";
+
         }
 
-    } catch (error) {
-        console.error("Initialization error:", error);
-        replaceView("welcomeScreen");
-    }
+    });
+
 }
 
-initializeApp();
+
+/* =========================================
+   31. LOGOUT
+========================================= */
+
+onClick("logoutBtn", async function() {
+
+    const confirmed = confirm(
+        "هل تريد تسجيل الخروج؟"
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        if (appMode === "online" && supabaseClient) {
+
+            const { error } = await supabaseClient.auth.signOut();
+
+            if (error) throw error;
+
+        }
+
+        currentBarber = null;
+
+        localStorage.removeItem(STORAGE_KEYS.barber);
+        localStorage.removeItem(STORAGE_KEYS.mode);
+
+        clients = [];
+        appointments = [];
+
+        appMode = null;
+
+        navigationHistory = ["welcomeScreen"];
+
+        displayScreen("welcomeScreen");
+
+    } catch (error) {
+
+        console.error("Logout error:", error);
+
+        alert(
+            error.message || "حدث خطأ أثناء تسجيل الخروج."
+        );
+
+    }
+
+});
+
+
+/* =========================================
+   32. INITIALIZE APPLICATION
+========================================= */
+
+async function initializeApplication() {
+
+    loadLocalData();
+
+    if (!appMode) {
+        navigationHistory = ["welcomeScreen"];
+        displayScreen("welcomeScreen");
+        return;
+    }
+
+    if (appMode === "offline") {
+
+        currentBarber = currentBarber || {
+            id: "offline-user",
+            display_name: "Barber",
+            email: "Offline Account"
+        };
+
+        loadLocalData();
+
+        navigationHistory = ["dashboardScreen"];
+
+        displayScreen("dashboardScreen");
+
+        renderClients();
+        renderAppointments();
+        renderDashboard();
+        updateAppointmentClientOptions();
+
+        return;
+    }
+
+    if (appMode === "online" && supabaseClient) {
+
+        try {
+
+            const { data, error } =
+                await supabaseClient.auth.getSession();
+
+            if (error) throw error;
+
+            const session = data.session;
+
+            if (session) {
+
+                const user = session.user;
+
+                const { data: profile, error: profileError } =
+                    await supabaseClient
+                        .from("barbers")
+                        .select("*")
+                        .eq("id", user.id)
+                        .maybeSingle();
+
+                if (profileError) throw profileError;
+
+                currentBarber = profile || {
+                    id: user.id,
+                    display_name:
+                        user.user_metadata?.display_name || "Barber",
+                    email: user.email
+                };
+
+                saveLocalBarber(currentBarber);
+
+                navigationHistory = ["dashboardScreen"];
+
+                await refreshApplicationData();
+
+                displayScreen("dashboardScreen");
+
+                return;
+            }
+
+        } catch (error) {
+
+            console.error("Session initialization error:", error);
+
+        }
+
+        navigationHistory = ["accountChoiceScreen"];
+
+        displayScreen("accountChoiceScreen");
+
+        return;
+    }
+
+    navigationHistory = ["welcomeScreen"];
+
+    displayScreen("welcomeScreen");
+
+}
+
+
+/* =========================================
+   33. AUTH STATE LISTENER
+========================================= */
+
+if (supabaseClient) {
+
+    supabaseClient.auth.onAuthStateChange(function(event, session) {
+
+        if (event === "PASSWORD_RECOVERY") {
+
+            navigationHistory = ["newPasswordSection"];
+
+            displayScreen("newPasswordSection");
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   34. START APPLICATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+    initializeApplication();
+});
+
+
 </script>
 </body>
-</html> 
+</html>
+      
