@@ -2181,6 +2181,35 @@ button,
     color: #70d5ff;
     z-index: 2;
 }
+
+   /* =========================================
+   BARBERBOOK — DASHBOARD SPACING FIX
+========================================= */
+
+/* Move welcome message higher inside its card */
+
+#dashboardScreen .dashboard-welcome > div {
+    transform: translateY(-10px);
+}
+
+/* Give upcoming appointments heading more space above */
+
+#upcomingAppointments {
+    margin-top: 8px;
+}
+
+/* Add extra scrolling space at the bottom */
+
+#dashboardScreen {
+    padding-bottom: 190px !important;
+    scroll-padding-bottom: 190px;
+}
+
+/* Keep the final appointment box fully above navigation */
+
+#upcomingAppointments .empty-state {
+    margin-bottom: 20px;
+}
    
 </style>
 
