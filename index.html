@@ -4601,6 +4601,71 @@ onClick("profileBtn", function() {
     navigateTo("profileScreen");
 });
 
+   
+/* =========================================
+   ONLINE ACCOUNT LOGOUT
+========================================= */
+
+onClick("logoutBtn", async function() {
+
+    if (appMode !== "online") {
+        alert("تسجيل الخروج متاح للحساب الإلكتروني فقط.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "هل أنت متأكد أنك تريد تسجيل الخروج؟\nAre you sure you want to log out?"
+    );
+
+    if (!confirmed) return;
+
+    const button = getElement("logoutBtn");
+
+    showButtonLoading(button, "جارٍ تسجيل الخروج...");
+
+    try {
+
+        if (!supabaseClient) {
+            throw new Error("Supabase connection is unavailable.");
+        }
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) throw error;
+
+        // Clear online account information from memory
+        currentBarber = null;
+        clients = [];
+        appointments = [];
+
+        // Remove cached online barber profile
+        localStorage.removeItem(STORAGE_KEYS.barber);
+
+        // Keep online mode selected
+        saveAppMode("online");
+
+        // Return to account selection
+        navigationHistory = ["accountChoiceScreen"];
+
+        displayScreen("accountChoiceScreen");
+
+    } catch (error) {
+
+        console.error("Logout error:", error);
+
+        alert(
+            error.message || "تعذر تسجيل الخروج."
+        );
+
+    } finally {
+
+        hideButtonLoading(button);
+
+    }
+
+});
+        
+
 
 /* =========================================
    24. ONLINE SIGN UP
