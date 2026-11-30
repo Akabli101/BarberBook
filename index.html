@@ -3633,29 +3633,6 @@ function setupOfflineBarber() {
     });
 }
 
-        username = enteredUsername.trim();
-
-        if (username.length < 4 || username.length > 20) {
-            alert("اسم المستخدم يجب أن يكون بين 4 و20 حرفاً.\nUsername must be between 4 and 20 characters.");
-            username = "";
-            continue;
-        }
-
-        if (!/^[a-zA-Z0-9_\u0600-\u06FF]+$/.test(username)) {
-            alert("استخدم الحروف والأرقام والشرطة السفلية فقط.\nUse letters, numbers and underscores only.");
-            username = "";
-        }
-    }
-
-    saveLocalBarber({
-        id: "offline-user",
-        display_name: username,
-        email: "Offline Account"
-    });
-
-    return true;
-}
-
 /* =========================================
    6. DATABASE FUNCTIONS
 ========================================= */
