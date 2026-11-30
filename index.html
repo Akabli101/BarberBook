@@ -1593,6 +1593,36 @@ button,
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
+   /* Profile information card */
+#profileScreen .profile-card {
+    width: 100%;
+    max-width: 360px;
+    align-self: flex-start;
+    margin: 8px 0 24px;
+    padding: 18px 20px;
+    text-align: right;
+    overflow: hidden;
+}
+
+#profileScreen .profile-avatar {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+#profileScreen .profile-card h2 {
+    color: #70d5ff;
+    font-size: 21px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+#profileScreen .profile-card p {
+    color: #a9bdd2;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
 /* Welcome card */
 
 #dashboardScreen .dashboard-welcome {
@@ -3349,7 +3379,48 @@ function saveAppMode(mode) {
         mode
     );
 }
+   
+function setupOfflineBarber() {
+    const savedUsername =
+        currentBarber?.id === "offline-user"
+            ? currentBarber.display_name
+            : "";
 
+    let username = savedUsername && savedUsername !== "Barber"
+        ? savedUsername
+        : "";
+
+    while (!username) {
+        const enteredUsername = prompt(
+            "اختر اسم المستخدم الخاص بك (4 إلى 20 حرفاً):\nChoose your username (4–20 characters):"
+        );
+
+        if (enteredUsername === null) {
+            return false;
+        }
+
+        username = enteredUsername.trim();
+
+        if (username.length < 4 || username.length > 20) {
+            alert("اسم المستخدم يجب أن يكون بين 4 و20 حرفاً.\nUsername must be between 4 and 20 characters.");
+            username = "";
+            continue;
+        }
+
+        if (!/^[a-zA-Z0-9_\u0600-\u06FF]+$/.test(username)) {
+            alert("استخدم الحروف والأرقام والشرطة السفلية فقط.\nUse letters, numbers and underscores only.");
+            username = "";
+        }
+    }
+
+    saveLocalBarber({
+        id: "offline-user",
+        display_name: username,
+        email: "Offline Account"
+    });
+
+    return true;
+}
 
 /* =========================================
    6. DATABASE FUNCTIONS
@@ -3912,23 +3983,16 @@ onClick("onlineBtn", function() {
     navigateTo("accountChoiceScreen");
 });
 
-onClick("offlineBtn", async function() {
+onClick("offlineBtn", function() {
+    if (!setupOfflineBarber()) return;
+
     saveAppMode("offline");
-
-    currentBarber = {
-        id: "offline-user",
-        display_name: "Barber",
-        email: "Offline Account"
-    };
-
-    saveLocalBarber(currentBarber);
 
     loadLocalData();
 
     navigationHistory = ["dashboardScreen"];
 
     displayScreen("dashboardScreen");
-
     renderClients();
     renderAppointments();
     renderDashboard();
@@ -4953,28 +5017,30 @@ async function initializeApplication() {
         return;
     }
 
-    if (appMode === "offline") {
+if (appMode === "offline") {
 
-        currentBarber = currentBarber || {
-            id: "offline-user",
-            display_name: "Barber",
-            email: "Offline Account"
-        };
+    if (!setupOfflineBarber()) {
+        localStorage.removeItem(STORAGE_KEYS.mode);
+        appMode = null;
 
-        loadLocalData();
-
-        navigationHistory = ["dashboardScreen"];
-
-        displayScreen("dashboardScreen");
-
-        renderClients();
-        renderAppointments();
-        renderDashboard();
-        updateAppointmentClientOptions();
-
+        navigationHistory = ["modeScreen"];
+        displayScreen("modeScreen");
         return;
     }
 
+    loadLocalData();
+
+    navigationHistory = ["dashboardScreen"];
+
+    displayScreen("dashboardScreen");
+    renderClients();
+    renderAppointments();
+    renderDashboard();
+    updateAppointmentClientOptions();
+
+    return;
+}
+       
     if (appMode === "online" && supabaseClient) {
 
         try {
