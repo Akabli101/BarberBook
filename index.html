@@ -5077,6 +5077,7 @@ onClick("importDataBtn", function() {
 });
 
 
+
 const importFileInput = getElement("importDataFile");
 
 if (importFileInput) {
@@ -5089,86 +5090,75 @@ if (importFileInput) {
 
         try {
 
-            const text = await file.text();
-
-            const backup = JSON.parse(text);
+            const fileText = await file.text();
+            const backup = JSON.parse(fileText);
 
             if (
                 !backup ||
+                backup.app !== "BarberBook" ||
                 !Array.isArray(backup.clients) ||
                 !Array.isArray(backup.appointments)
             ) {
-                throw new Error("ملف النسخة الاحتياطية غير صالح.");
+                throw new Error("Invalid BarberBook backup file.");
+            }
+
+            if (appMode !== "offline") {
+                throw new Error(
+                    "Online backup restoration requires additional database handling. Your existing account data has not been changed."
+                );
             }
 
             const confirmed = confirm(
-                "سيتم استبدال البيانات الحالية بالبيانات الموجودة في النسخة الاحتياطية. هل تريد المتابعة؟"
+                "Your current offline clients and appointments will be replaced by this backup. Continue?"
             );
 
-            if (!confirmed) {
-                this.value = "";
-                return;
+            if (!confirmed) return;
+
+            const usernameAccepted = await setupOfflineBarber();
+
+            if (!usernameAccepted) {
+                throw new Error("Offline account setup was cancelled.");
             }
 
-            if (appMode === "offline") {
+            // Restore backup data
+            clients = backup.clients;
+            appointments = backup.appointments;
 
-    const usernameAccepted = await setupOfflineBarber();
+            // Save restored data
+            saveLocalClients();
+            saveLocalAppointments();
 
-    if (!usernameAccepted) {
-        localStorage.removeItem(STORAGE_KEYS.mode);
-        appMode = null;
+            // Refresh application screens
+            await refreshApplicationData();
 
-        navigationHistory = ["modeScreen"];
-        displayScreen("modeScreen");
-        return;
-    }
+            navigationHistory = ["dashboardScreen"];
 
-    loadLocalData();
+            displayScreen("dashboardScreen");
 
-    navigationHistory = ["dashboardScreen"];
+            renderClients();
+            renderAppointments();
+            renderDashboard();
+            updateAppointmentClientOptions();
 
-    displayScreen("dashboardScreen");
-    renderClients();
-    renderAppointments();
-    renderDashboard();
-    updateAppointmentClientOptions();
+            alert("Backup restored successfully!");
 
-    return;
-            }
+        } catch (error) {
 
-        if (appMode === "online" && supabaseClient) {
+            console.error("Backup import error:", error);
 
-            const { error } = await supabaseClient.auth.signOut();
+            alert(
+                error.message || "An error occurred while importing the backup."
+            );
 
-            if (error) throw error;
+        } finally {
+
+            this.value = "";
 
         }
 
-        currentBarber = null;
+    });
 
-        localStorage.removeItem(STORAGE_KEYS.barber);
-        localStorage.removeItem(STORAGE_KEYS.mode);
-
-        clients = [];
-        appointments = [];
-
-        appMode = null;
-
-        navigationHistory = ["welcomeScreen"];
-
-        displayScreen("welcomeScreen");
-
-    } catch (error) {
-
-        console.error("Logout error:", error);
-
-        alert(
-            error.message || "حدث خطأ أثناء تسجيل الخروج."
-        );
-
-    }
-
-});
+}
 
 
 /* =========================================
