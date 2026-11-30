@@ -1235,6 +1235,7 @@ select option {
 #appShell .screen > * {
     width: 100%;
     max-width: 500px;
+    flex-shrink: 0;
 }
 
 #authContainer .screen > .auth-card {
@@ -1786,6 +1787,9 @@ button,
         #080f1c;
 
     padding: 24px 20px 110px;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
 }
 
 /* Page headings */
