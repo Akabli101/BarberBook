@@ -2348,6 +2348,123 @@ button,
     background: transparent;
     color: #a9bdd2;
 }
+
+   /* =========================================
+   BARBERBOOK CUSTOM POPUPS
+========================================= */
+
+.bb-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(2, 8, 18, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    animation: bbPopupFadeIn 0.2s ease;
+}
+
+.bb-popup-card {
+    width: 100%;
+    max-width: 360px;
+    padding: 28px 22px 22px;
+    border: 1px solid rgba(39, 186, 255, 0.35);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #14263d, #0c1727);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    text-align: center;
+    animation: bbPopupSlideIn 0.25s ease;
+}
+
+.bb-popup-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(39, 186, 255, 0.12);
+    border: 1px solid rgba(39, 186, 255, 0.35);
+    color: #27baff;
+    font-size: 30px;
+}
+
+.bb-popup-card.success .bb-popup-icon {
+    color: #35d69a;
+    background: rgba(53, 214, 154, 0.12);
+    border-color: rgba(53, 214, 154, 0.35);
+}
+
+.bb-popup-card.warning .bb-popup-icon {
+    color: #ffbd59;
+    background: rgba(255, 189, 89, 0.12);
+    border-color: rgba(255, 189, 89, 0.35);
+}
+
+.bb-popup-title {
+    margin-bottom: 10px;
+    color: #f4f8ff;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.bb-popup-message {
+    margin-bottom: 24px;
+    color: #a9bdd2;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.bb-popup-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.bb-popup-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.bb-popup-confirm {
+    border: none;
+    background: #168fd0;
+    color: white;
+}
+
+.bb-popup-confirm:hover {
+    background: #27a9ed;
+}
+
+.bb-popup-cancel {
+    border: 1px solid #38536f;
+    background: transparent;
+    color: #a9bdd2;
+}
+
+@keyframes bbPopupFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bbPopupSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
    
    
 </style>
@@ -3245,6 +3362,84 @@ function clearMessage(id) {
     element.className = "message";
     element.style.display = "none";
 }
+
+   function showBarberBookPopup(options = {}) {
+    return new Promise(function(resolve) {
+        const overlay = document.createElement("div");
+        overlay.className = "bb-popup-overlay";
+
+        const card = document.createElement("div");
+        card.className = "bb-popup-card " + (options.type || "info");
+
+        const icon = document.createElement("div");
+        icon.className = "bb-popup-icon";
+
+        icon.textContent =
+            options.type === "success" ? "✓" :
+            options.type === "warning" ? "⚠" : "ℹ";
+
+        const title = document.createElement("h2");
+        title.className = "bb-popup-title";
+        title.textContent = options.title || "BarberBook";
+
+        const message = document.createElement("p");
+        message.className = "bb-popup-message";
+        message.textContent = options.message || "";
+
+        const actions = document.createElement("div");
+        actions.className = "bb-popup-actions";
+
+        const confirmButton = document.createElement("button");
+        confirmButton.type = "button";
+        confirmButton.className = "bb-popup-confirm";
+        confirmButton.textContent =
+            options.confirmText || "حسناً — OK";
+
+        actions.appendChild(confirmButton);
+
+        if (options.showCancel) {
+            const cancelButton = document.createElement("button");
+            cancelButton.type = "button";
+            cancelButton.className = "bb-popup-cancel";
+            cancelButton.textContent =
+                options.cancelText || "إلغاء — Cancel";
+
+            actions.appendChild(cancelButton);
+
+            cancelButton.addEventListener("click", function() {
+                closePopup(false);
+            });
+        }
+
+        function closePopup(result) {
+            document.removeEventListener("keydown", handleKeydown);
+            overlay.remove();
+            resolve(result);
+        }
+
+        function handleKeydown(event) {
+            if (event.key === "Escape") {
+                closePopup(false);
+            }
+        }
+
+        confirmButton.addEventListener("click", function() {
+            closePopup(true);
+        });
+
+        card.appendChild(icon);
+        card.appendChild(title);
+        card.appendChild(message);
+        card.appendChild(actions);
+        overlay.appendChild(card);
+
+        document.body.appendChild(overlay);
+
+        document.addEventListener("keydown", handleKeydown);
+
+        confirmButton.focus();
+    });
+   }
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, function(character) {
