@@ -2246,6 +2246,108 @@ button,
 #upcomingAppointments .empty-state {
     margin-bottom: 20px;
 }
+
+   /* Offline username modal */
+.username-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 5, 14, 0.82);
+    backdrop-filter: blur(7px);
+}
+
+.username-modal.hidden {
+    display: none;
+}
+
+.username-modal-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px 23px;
+    border: 1px solid #287eb0;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #172f49, #080f1c);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+.username-modal-card h2 {
+    color: #70d5ff;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.username-modal-card p {
+    color: #a9bdd2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.username-modal-card label {
+    margin-top: 22px;
+}
+
+.username-modal-card input {
+    margin-top: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #285273;
+    border-radius: 10px;
+    background: #0b1929;
+    color: white;
+    text-align: left;
+}
+
+.username-modal-card input:focus {
+    border-color: #70d5ff;
+}
+
+.username-error {
+    display: none;
+    margin: 5px 0 14px;
+    color: #ff7777;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: right;
+}
+
+.username-error.visible {
+    display: block;
+}
+
+.username-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.username-modal-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.username-continue-btn {
+    border: none;
+    background: #168fd0;
+    color: white;
+}
+
+.username-continue-btn:hover {
+    background: #27a9ed;
+}
+
+.username-cancel-btn {
+    border: 1px solid #285273;
+    background: transparent;
+    color: #a9bdd2;
+}
    
    
 </style>
@@ -2810,6 +2912,61 @@ class="app-screen account-screen">
         </div>
 
     </section>
+
+   <!-- OFFLINE USERNAME MODAL -->
+<div id="offlineUsernameModal" class="username-modal hidden">
+
+    <form id="offlineUsernameForm" class="username-modal-card">
+
+        <h2>Choose Your Username</h2>
+
+        <p>
+            اختر اسم المستخدم<br>
+            This name will appear on your profile.
+            <br>
+            سيظهر هذا الاسم في ملفك الشخصي.
+        </p>
+
+        <label for="offlineUsernameInput">
+            Username — اسم المستخدم
+        </label>
+
+        <input
+            type="text"
+            id="offlineUsernameInput"
+            maxlength="20"
+            minlength="4"
+            autocomplete="nickname"
+            placeholder="Enter your username"
+            dir="auto"
+        >
+
+        <div
+            id="offlineUsernameError"
+            class="username-error"
+            aria-live="polite">
+        </div>
+
+        <div class="username-modal-actions">
+
+            <button
+                type="submit"
+                class="username-continue-btn">
+                Continue — متابعة
+            </button>
+
+            <button
+                type="button"
+                id="offlineUsernameCancel"
+                class="username-cancel-btn">
+                Cancel — إلغاء
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
 
 
     <!-- BOTTOM NAVIGATION -->
@@ -3381,23 +3538,101 @@ function saveAppMode(mode) {
 }
    
 function setupOfflineBarber() {
+function setupOfflineBarber() {
+
     const savedUsername =
         currentBarber?.id === "offline-user"
             ? currentBarber.display_name
             : "";
 
-    let username = savedUsername && savedUsername !== "Barber"
-        ? savedUsername
-        : "";
+    if (savedUsername && savedUsername !== "Barber") {
+        return Promise.resolve(true);
+    }
 
-    while (!username) {
-        const enteredUsername = prompt(
-            "اختر اسم المستخدم الخاص بك (4 إلى 20 حرفاً):\nChoose your username (4–20 characters):"
-        );
+    return new Promise(function(resolve) {
 
-        if (enteredUsername === null) {
-            return false;
+        const modal = getElement("offlineUsernameModal");
+        const form = getElement("offlineUsernameForm");
+        const input = getElement("offlineUsernameInput");
+        const error = getElement("offlineUsernameError");
+        const cancelButton = getElement("offlineUsernameCancel");
+
+        if (!modal || !form || !input || !error || !cancelButton) {
+            console.error("Offline username modal elements are missing.");
+            resolve(false);
+            return;
         }
+
+        modal.classList.remove("hidden");
+        input.value = "";
+        error.textContent = "";
+        error.classList.remove("visible");
+
+        setTimeout(function() {
+            input.focus();
+        }, 150);
+
+        function closeModal(result) {
+            modal.classList.add("hidden");
+
+            form.removeEventListener("submit", handleSubmit);
+            cancelButton.removeEventListener("click", handleCancel);
+
+            resolve(result);
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const username = input.value.trim();
+
+            if (!username) {
+                showUsernameError(
+                    "يرجى إدخال اسم المستخدم.<br>Please enter a username."
+                );
+                input.focus();
+                return;
+            }
+
+            if (username.length < 4 || username.length > 20) {
+                showUsernameError(
+                    "يجب أن يكون اسم المستخدم بين 4 و20 حرفاً.<br>Username must be between 4 and 20 characters."
+                );
+                input.focus();
+                return;
+            }
+
+            if (!/^[a-zA-Z0-9_\u0600-\u06FF]+$/.test(username)) {
+                showUsernameError(
+                    "استخدم الحروف والأرقام والشرطة السفلية فقط.<br>Use letters, numbers and underscores only."
+                );
+                input.focus();
+                return;
+            }
+
+            saveLocalBarber({
+                id: "offline-user",
+                display_name: username,
+                email: "Offline Account"
+            });
+
+            closeModal(true);
+        }
+
+        function showUsernameError(message) {
+            error.innerHTML = message;
+            error.classList.add("visible");
+        }
+
+        function handleCancel() {
+            closeModal(false);
+        }
+
+        form.addEventListener("submit", handleSubmit);
+        cancelButton.addEventListener("click", handleCancel);
+
+    });
+}
 
         username = enteredUsername.trim();
 
@@ -3983,8 +4218,11 @@ onClick("onlineBtn", function() {
     navigateTo("accountChoiceScreen");
 });
 
-onClick("offlineBtn", function() {
-    if (!setupOfflineBarber()) return;
+onClick("offlineBtn", async function() {
+
+    const usernameAccepted = await setupOfflineBarber();
+
+    if (!usernameAccepted) return;
 
     saveAppMode("offline");
 
@@ -3997,8 +4235,8 @@ onClick("offlineBtn", function() {
     renderAppointments();
     renderDashboard();
     updateAppointmentClientOptions();
-});
 
+});
 onClick("backToModeBtn", function() {
     navigateTo("modeScreen");
 });
@@ -4898,75 +5136,29 @@ if (importFileInput) {
 
             if (appMode === "offline") {
 
-                clients = backup.clients;
-                appointments = backup.appointments;
+    const usernameAccepted = await setupOfflineBarber();
 
-                saveLocalClients();
-                saveLocalAppointments();
+    if (!usernameAccepted) {
+        localStorage.removeItem(STORAGE_KEYS.mode);
+        appMode = null;
 
-            } else {
+        navigationHistory = ["modeScreen"];
+        displayScreen("modeScreen");
+        return;
+    }
 
-                for (const client of backup.clients) {
+    loadLocalData();
 
-                    await databaseAddClient({
-                        name: client.name || "",
-                        phone: client.phone || "",
-                        notes: client.notes || ""
-                    });
+    navigationHistory = ["dashboardScreen"];
 
-                }
+    displayScreen("dashboardScreen");
+    renderClients();
+    renderAppointments();
+    renderDashboard();
+    updateAppointmentClientOptions();
 
-                for (const appointment of backup.appointments) {
-
-                    await databaseAddAppointment({
-                        client_name: appointment.client_name || "",
-                        phone: appointment.phone || "",
-                        appointment_date: appointment.appointment_date,
-                        appointment_time: appointment.appointment_time,
-                        service: appointment.service || "",
-                        notes: appointment.notes || ""
-                    });
-
-                }
-
+    return;
             }
-
-            await refreshApplicationData();
-
-            alert("تم استيراد البيانات بنجاح.");
-
-        } catch (error) {
-
-            console.error("Import error:", error);
-
-            alert(
-                error.message || "تعذر استيراد النسخة الاحتياطية."
-            );
-
-        } finally {
-
-            this.value = "";
-
-        }
-
-    });
-
-}
-
-
-/* =========================================
-   31. LOGOUT
-========================================= */
-
-onClick("logoutBtn", async function() {
-
-    const confirmed = confirm(
-        "هل تريد تسجيل الخروج؟"
-    );
-
-    if (!confirmed) return;
-
-    try {
 
         if (appMode === "online" && supabaseClient) {
 
