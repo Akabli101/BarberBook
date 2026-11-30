@@ -3730,7 +3730,7 @@ async function databaseAddAppointment(appointmentData) {
         const newAppointment = {
             id: generateId(),
             ...appointmentData,
-            status: "pending",
+            status: "scheduled",
             created_at: new Date().toISOString()
         };
 
