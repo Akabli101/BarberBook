@@ -5401,6 +5401,72 @@ if (importFileInput) {
             navigationHistory = ["dashboardScreen"];
             displayScreen("dashboardScreen");
 
+         
+/* =========================================
+   30. IMPORT BACKUP
+========================================= */
+
+onClick("importDataBtn", function() {
+
+    const fileInput = getElement("importDataFile");
+
+    if (fileInput) {
+        fileInput.click();
+    }
+
+});
+
+const importFileInput = getElement("importDataFile");
+
+if (importFileInput) {
+    importFileInput.addEventListener("change", async function() {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        try {
+            const fileText = await file.text();
+            const backup = JSON.parse(fileText);
+
+            if (
+                !backup ||
+                backup.app !== "BarberBook" ||
+                !Array.isArray(backup.clients) ||
+                !Array.isArray(backup.appointments)
+            ) {
+                throw new Error("Invalid BarberBook backup file.");
+            }
+
+            if (appMode !== "offline") {
+                throw new Error(
+                    "Online backup restoration requires additional database handling. Your existing account data has not been changed."
+                );
+            }
+
+            const confirmed = confirm(
+                "Your current offline clients and appointments will be replaced by this backup. Continue?"
+            );
+
+            if (!confirmed) return;
+
+            const usernameAccepted = await setupOfflineBarber();
+
+            if (!usernameAccepted) {
+                throw new Error("Offline account setup was cancelled.");
+            }
+
+            clients = backup.clients;
+            appointments = backup.appointments;
+
+            saveLocalClients();
+            saveLocalAppointments();
+
+            await refreshApplicationData();
+
+            navigationHistory = ["dashboardScreen"];
+            displayScreen("dashboardScreen");
+
             renderClients();
             renderAppointments();
             renderDashboard();
@@ -5421,8 +5487,7 @@ if (importFileInput) {
     });
 }
 
-
-
+           
 /* =========================================
    32. INITIALIZE APPLICATION
 ========================================= */
