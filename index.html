@@ -1777,7 +1777,15 @@ button,
 
 /* All app screens */
 
+/* All app screens — consistent mobile scrolling */
 #appShell .screen {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
     background:
         radial-gradient(
             circle at top right,
