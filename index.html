@@ -5185,16 +5185,19 @@ async function initializeApplication() {
         return;
     }
 
+
 if (appMode === "offline") {
 
-    if (!setupOfflineBarber()) {
+    const usernameAccepted = await setupOfflineBarber();
+
+    if (!usernameAccepted) {
         localStorage.removeItem(STORAGE_KEYS.mode);
         appMode = null;
-
         navigationHistory = ["modeScreen"];
         displayScreen("modeScreen");
         return;
     }
+
 
     loadLocalData();
 
