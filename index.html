@@ -3749,7 +3749,7 @@ async function databaseAddAppointment(appointmentData) {
         .from("appointments")
         .insert([{
             ...appointmentData,
-            status: "pending",
+            status: "scheduled",
             barber_id: currentBarber.id
         }])
         .select()
@@ -3917,7 +3917,6 @@ function renderClients(searchTerm = "") {
 
 function getAppointmentStatusLabel(status) {
     const labels = {
-       pending: "قيد الانتظار",
         scheduled: "مجدول",
         completed: "مكتمل",
         cancelled: "ملغى"
