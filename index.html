@@ -4489,9 +4489,9 @@ if (clientsListContainer) {
 
         const clientId = button.dataset.id;
 
-        const confirmed = confirm(
-            "هل أنت متأكد أنك تريد حذف هذا العميل؟"
-        );
+        const confirmed = await showBarberBookConfirmation(
+    "هل أنت متأكد أنك تريد حذف هذا العميل؟"
+);
 
         if (!confirmed) return;
 
