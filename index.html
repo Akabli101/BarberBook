@@ -5314,6 +5314,16 @@ if (appMode === "offline") {
                     email: user.email
                 };
 
+               if (
+    currentBarber.display_name === "Barber" &&
+    user.user_metadata?.display_name
+) {
+    currentBarber = {
+        ...currentBarber,
+        display_name: user.user_metadata.display_name
+    };
+               }
+
                 saveLocalBarber(currentBarber);
 
                 navigationHistory = ["dashboardScreen"];
@@ -5362,18 +5372,6 @@ if (supabaseClient) {
         }
 
     });
-
-   if (
-    currentBarber.display_name === "Barber" &&
-    user.user_metadata?.display_name
-) {
-    currentBarber = {
-        ...currentBarber,
-        display_name: user.user_metadata.display_name
-    };
-
-}
-
 
 /* =========================================
    34. START APPLICATION
