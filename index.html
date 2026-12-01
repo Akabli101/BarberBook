@@ -3236,7 +3236,7 @@ function showMessage(id, message, type = "error") {
     if (!element) return;
 
     element.textContent = message;
-    element.className = "message " + type;
+    element.className = "message message-" + type;
     element.style.display = "block";
 }
 
@@ -3246,7 +3246,7 @@ function clearMessage(id) {
     if (!element) return;
 
     element.textContent = "";
-    element.className = "message message-" + type;
+    element.className = "message";
     element.style.display = "none";
 }
 
