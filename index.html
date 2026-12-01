@@ -4350,7 +4350,7 @@ onClick("saveClientBtn", async function() {
 
         navigateTo("clientsScreen");
 
-        alert("تمت إضافة العميل بنجاح.");
+        showBarberBookPopup("تمت إضافة العميل بنجاح.", "success");
 
     } catch (error) {
 
@@ -5362,6 +5362,31 @@ document.addEventListener("DOMContentLoaded", function() {
     initializeApplication();
 });
 
+   function showBarberBookPopup(message, type = "success") {
+    const popup = document.createElement("div");
+
+    popup.textContent = message;
+    popup.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: ${type === "success" ? "#2563eb" : "#dc2626"};
+        color: white;
+        padding: 15px 24px;
+        border-radius: 12px;
+        z-index: 99999;
+        font-size: 15px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    `;
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => {
+        popup.remove();
+    }, 3000);
+   }
 
 </script>
 </body>
