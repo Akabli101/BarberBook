@@ -302,47 +302,40 @@ select option {
 
 }
 
+
 /* =====================================
    6. WELCOME SCREEN
 ===================================== */
 
 .welcome-screen {
-
-    justify-content: center;
-
+    justify-content: flex-start;
     text-align: center;
-
+    padding-top: clamp(30px, 6vh, 60px);
+    padding-bottom: 25px;
 }
-
 
 .welcome-logo {
     display: block;
-    width: min(78vw, 280px);
-    max-height: 30vh;
+    width: min(72vw, 260px);
+    max-height: 34vh;
     height: auto;
+    margin: 0 auto 14px;
     object-fit: contain;
-    margin: 0 auto 24px;
     flex-shrink: 0;
 }
-   
 
 .welcome-description {
-
     color: var(--gray);
-
     font-size: 16px;
-
-    line-height: 1.8;
-
-    margin-bottom: 40px;
-
+    line-height: 1.6;
+    margin: 0 auto 14px;
 }
 
 .welcome-screen .primary-btn {
-
     max-width: 300px;
-
+    margin-top: 0;
 }
+
 
 /* =====================================
    7. MODE SELECTION SCREEN
@@ -1134,11 +1127,6 @@ select option {
 ===================================== */
 
 @media (max-width: 360px) {
-
-    
-    .welcome-logo {
-        width: min(72vw, 240px);
-    }
 
 
     .dashboard-brand {
@@ -2347,39 +2335,6 @@ button,
     color: #a9bdd2;
 }
 
-   
-/* WELCOME SCREEN FINAL LAYOUT */
-#welcomeScreen {
-    justify-content: flex-start;
-    padding-top: clamp(30px, 6vh, 60px);
-    padding-bottom: 25px;
-}
-
-#welcomeScreen .welcome-logo {
-    width: min(72vw, 260px);
-    max-height: 34vh;
-    height: auto;
-    margin: 0 auto 14px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
-
-#welcomeScreen .welcome-description {
-    margin: 0 auto 14px;
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-#welcomeScreen .primary-btn {
-    margin-top: 0;
-}
-
-/* Hide bottom navigation on welcome screen */
-#welcomeScreen.active ~ #appShell #bottomNavigation {
-    display: none !important;
-}
-   
-   
    
 </style>
 
