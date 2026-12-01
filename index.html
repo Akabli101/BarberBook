@@ -4553,14 +4553,14 @@ if (appointmentsListContainer) {
 
             await refreshApplicationData();
 
-            alert("تم حذف الموعد بنجاح.");
+            showBarberBookPopup("تم حذف الموعد بنجاح.", "success");
 
         } catch (error) {
 
             console.error("Delete appointment error:", error);
 
-            alert(
-                error.message || "حدث خطأ أثناء حذف الموعد."
+            showBarberBookPopup(
+                error.message || "حدث خطأ أثناء حذف الموعد.", "error"
             );
 
             button.disabled = false;
@@ -4614,7 +4614,7 @@ onClick("profileBtn", function() {
 onClick("logoutBtn", async function() {
 
     if (appMode !== "online") {
-        alert("تسجيل الخروج متاح للحساب الإلكتروني فقط.");
+        showBarberBookPopup("تسجيل الخروج متاح للحساب الإلكتروني فقط.", "error");
         return;
     }
 
@@ -4658,8 +4658,8 @@ onClick("logoutBtn", async function() {
 
         console.error("Logout error:", error);
 
-        alert(
-            error.message || "تعذر تسجيل الخروج."
+        showBarberBookPopup(
+            error.message || "تعذر تسجيل الخروج.", "error"
         );
 
     } finally {
@@ -4793,7 +4793,7 @@ onClick("createAccountBtn", async function() {
 
             saveLocalBarber(profile);
 
-            alert("تم إنشاء حسابك بنجاح.");
+            showBarberBookPopup("تم إنشاء حسابك بنجاح.", "success");
 
             navigationHistory = ["dashboardScreen"];
 
@@ -4803,8 +4803,8 @@ onClick("createAccountBtn", async function() {
 
         } else {
 
-            alert(
-                "تم إنشاء الحساب. يرجى التحقق من بريدك الإلكتروني لتأكيد الحساب، ثم تسجيل الدخول."
+            showBarberBookPopup(
+                "تم إنشاء الحساب. يرجى التحقق من بريدك الإلكتروني لتأكيد الحساب، ثم تسجيل الدخول.", "success"
             );
 
             navigateTo("loginSection");
@@ -5126,7 +5126,7 @@ onClick("exportDataBtn", function() {
 
     URL.revokeObjectURL(url);
 
-    alert("تم تصدير النسخة الاحتياطية.");
+    showBarberBookPopup("تم تصدير النسخة الاحتياطية.", "success");
 
 });
 
@@ -5209,15 +5209,16 @@ if (importFileInput) {
             renderDashboard();
             updateAppointmentClientOptions();
 
-            alert("Backup restored successfully!");
+            showBarberBookPopup("Backup restored successfully!", "success");
 
         } catch (error) {
 
             console.error("Backup import error:", error);
 
-            alert(
-                error.message || "An error occurred while importing the backup."
-            );
+            showBarberBookPopup(
+    error.message || "An error occurred while importing the backup.",
+    "error"
+);
 
         } finally {
 
