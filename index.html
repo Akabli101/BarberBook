@@ -3417,9 +3417,18 @@ function displayScreen(screenId) {
         authContainer.style.display = group === "auth" ? "block" : "none";
     }
 
+    
     currentScreen = screenId;
 
     updateBottomNavigation(screenId);
+
+    const bottomNavigation = getElement("bottomNavigation");
+
+    if (bottomNavigation) {
+        bottomNavigation.style.display =
+            group === "app" ? "flex" : "none";
+    }
+
 
     window.scrollTo({
         top: 0,
