@@ -2619,15 +2619,6 @@ class="app-screen account-screen">
         </div>
 
 
-        <!-- UPCOMING APPOINTMENTS -->
-        <div class="section-heading">
-            <h2>المواعيد القادمة</h2>
-        </div>
-
-        <div id="upcomingAppointments" class="list-container">
-            <p class="empty-state">لا توجد مواعيد قادمة.</p>
-        </div>
-
     </section>
 
 
@@ -3936,21 +3927,6 @@ function renderAppointments() {
 
    const today = todayDate();
 
-   const todayItems = appointments
-        .filter(function(item) {
-            return item.appointment_date === today &&
-                item.status !== "cancelled";
-        })
-        .sort(function(a, b) {
-            return (a.appointment_time || "")
-                .localeCompare(b.appointment_time || "");
-        });
-
-    displayDashboardAppointments(
-        "todayAppointments",
-        todayItems
-    );
-
     const container = getElement("appointmentsList");
 
     if (!container) return;
@@ -4053,6 +4029,8 @@ function renderAppointments() {
 
 function renderDashboard() {
 
+function renderDashboard() {
+
     setText("dashboardTotalClients", clients.length);
 
     setText("dashboardTotalAppointments", appointments.length);
@@ -4066,25 +4044,19 @@ function renderDashboard() {
 
     const today = todayDate();
 
-    const todayItems = appointments.filter(function(item) {
-        return item.appointment_date === today &&
-            item.status !== "cancelled";
-    });
-
-    const upcomingItems = appointments.filter(function(item) {
-        return item.appointment_date > today &&
-            item.status !== "cancelled" &&
-            item.status !== "completed";
-    });
+    const todayItems = appointments
+        .filter(function(item) {
+            return item.appointment_date === today &&
+                item.status !== "cancelled";
+        })
+        .sort(function(a, b) {
+            return (a.appointment_time || "")
+                .localeCompare(b.appointment_time || "");
+        });
 
     displayDashboardAppointments(
         "todayAppointments",
         todayItems
-    );
-
-    displayDashboardAppointments(
-        "upcomingAppointments",
-        upcomingItems.slice(0, 5)
     );
 }
 
