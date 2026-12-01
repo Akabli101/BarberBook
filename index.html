@@ -3246,7 +3246,7 @@ function clearMessage(id) {
     if (!element) return;
 
     element.textContent = "";
-    element.className = "message";
+    element.className = "message message-" + type;
     element.style.display = "none";
 }
 
