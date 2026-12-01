@@ -4503,15 +4503,16 @@ if (clientsListContainer) {
 
             await refreshApplicationData();
 
-            alert("تم حذف العميل بنجاح.");
+            showBarberBookPopup("تم حذف العميل بنجاح.", "success");
 
         } catch (error) {
 
             console.error("Delete client error:", error);
 
-            alert(
-                error.message || "حدث خطأ أثناء حذف العميل."
-            );
+            showBarberBookPopup(
+    error.message || "حدث خطأ أثناء حذف العميل.",
+    "error"
+);
 
             button.disabled = false;
 
