@@ -2346,6 +2346,39 @@ button,
     background: transparent;
     color: #a9bdd2;
 }
+
+   
+/* WELCOME SCREEN FINAL LAYOUT */
+#welcomeScreen {
+    justify-content: flex-start;
+    padding-top: clamp(30px, 6vh, 60px);
+    padding-bottom: 25px;
+}
+
+#welcomeScreen .welcome-logo {
+    width: min(72vw, 260px);
+    max-height: 34vh;
+    height: auto;
+    margin: 0 auto 14px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#welcomeScreen .welcome-description {
+    margin: 0 auto 14px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#welcomeScreen .primary-btn {
+    margin-top: 0;
+}
+
+/* Hide bottom navigation on welcome screen */
+#welcomeScreen.active ~ #appShell #bottomNavigation {
+    display: none !important;
+}
+   
    
    
 </style>
@@ -2367,11 +2400,16 @@ class="app-screen welcome-screen">
     </p>
 
     <img
+    
+    <img
         class="welcome-logo"
         src="barberbook-logo.webp"
         alt="BarberBook Logo"
     >
 
+    <p class="welcome-description">
+        إدارة مواعيدك بسهولة واحترافية
+    </p>
 
     <button
         id="getStartedBtn"
@@ -2380,6 +2418,7 @@ class="app-screen welcome-screen">
         GET STARTED — ابدأ
 
     </button>
+
 
 </div>
 
