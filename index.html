@@ -2909,7 +2909,6 @@ class="app-screen account-screen">
     id="logoutBtn"
     class="danger-btn"
     type="button"
-    onclick="alert('Logout button tap detected')"
 >
     تسجيل الخروج
             </button>
@@ -3237,7 +3236,7 @@ function showMessage(id, message, type = "error") {
     if (!element) return;
 
     element.textContent = message;
-    element.className = "message " + type;
+    element.className = "message message-" + type;
     element.style.display = "block";
 }
 
@@ -3849,9 +3848,9 @@ async function refreshApplicationData() {
     } catch (error) {
         console.error("Data loading error:", error);
 
-        alert(
+        showBarberBookPopup(
             "حدث خطأ أثناء تحميل البيانات: " +
-            (error.message || "خطأ غير معروف")
+            (error.message || "خطأ غير معروف", "error")
         );
     }
 }
@@ -4351,7 +4350,7 @@ onClick("saveClientBtn", async function() {
 
         navigateTo("clientsScreen");
 
-        alert("تمت إضافة العميل بنجاح.");
+        showBarberBookPopup("تمت إضافة العميل بنجاح.", "success");
 
     } catch (error) {
 
@@ -4424,7 +4423,7 @@ onClick("saveAppointmentBtn", async function() {
 
         navigateTo("appointmentsScreen");
 
-        alert("تمت إضافة الموعد بنجاح.");
+        showBarberBookPopup("تمت إضافة الموعد بنجاح.", "success");
 
     } catch (error) {
 
@@ -4490,9 +4489,9 @@ if (clientsListContainer) {
 
         const clientId = button.dataset.id;
 
-        const confirmed = confirm(
-            "هل أنت متأكد أنك تريد حذف هذا العميل؟"
-        );
+        const confirmed = await showBarberBookConfirmation(
+    "هل أنت متأكد أنك تريد حذف هذا العميل؟"
+);
 
         if (!confirmed) return;
 
@@ -4504,15 +4503,16 @@ if (clientsListContainer) {
 
             await refreshApplicationData();
 
-            alert("تم حذف العميل بنجاح.");
+            showBarberBookPopup("تم حذف العميل بنجاح.", "success");
 
         } catch (error) {
 
             console.error("Delete client error:", error);
 
-            alert(
-                error.message || "حدث خطأ أثناء حذف العميل."
-            );
+            showBarberBookPopup(
+    error.message || "حدث خطأ أثناء حذف العميل.",
+    "error"
+);
 
             button.disabled = false;
 
@@ -4539,9 +4539,9 @@ if (appointmentsListContainer) {
 
         const appointmentId = button.dataset.id;
 
-        const confirmed = confirm(
-            "هل أنت متأكد أنك تريد حذف هذا الموعد؟"
-        );
+        const confirmed = await showBarberBookConfirmation(
+    "هل أنت متأكد أنك تريد حذف هذا الموعد؟"
+);
 
         if (!confirmed) return;
 
@@ -4553,14 +4553,14 @@ if (appointmentsListContainer) {
 
             await refreshApplicationData();
 
-            alert("تم حذف الموعد بنجاح.");
+            showBarberBookPopup("تم حذف الموعد بنجاح.", "success");
 
         } catch (error) {
 
             console.error("Delete appointment error:", error);
 
-            alert(
-                error.message || "حدث خطأ أثناء حذف الموعد."
+            showBarberBookPopup(
+                error.message || "حدث خطأ أثناء حذف الموعد.", "error"
             );
 
             button.disabled = false;
@@ -4614,11 +4614,11 @@ onClick("profileBtn", function() {
 onClick("logoutBtn", async function() {
 
     if (appMode !== "online") {
-        alert("تسجيل الخروج متاح للحساب الإلكتروني فقط.");
+        showBarberBookPopup("تسجيل الخروج متاح للحساب الإلكتروني فقط.", "error");
         return;
     }
 
-    const confirmed = confirm(
+    const confirmed = await showBarberBookConfirmation(
         "هل أنت متأكد أنك تريد تسجيل الخروج؟\nAre you sure you want to log out?"
     );
 
@@ -4658,8 +4658,8 @@ onClick("logoutBtn", async function() {
 
         console.error("Logout error:", error);
 
-        alert(
-            error.message || "تعذر تسجيل الخروج."
+        showBarberBookPopup(
+            error.message || "تعذر تسجيل الخروج.", "error"
         );
 
     } finally {
@@ -4793,7 +4793,7 @@ onClick("createAccountBtn", async function() {
 
             saveLocalBarber(profile);
 
-            alert("تم إنشاء حسابك بنجاح.");
+            showBarberBookPopup("تم إنشاء حسابك بنجاح.", "success");
 
             navigationHistory = ["dashboardScreen"];
 
@@ -4803,8 +4803,8 @@ onClick("createAccountBtn", async function() {
 
         } else {
 
-            alert(
-                "تم إنشاء الحساب. يرجى التحقق من بريدك الإلكتروني لتأكيد الحساب، ثم تسجيل الدخول."
+            showBarberBookPopup(
+                "تم إنشاء الحساب. يرجى التحقق من بريدك الإلكتروني لتأكيد الحساب، ثم تسجيل الدخول.", "success"
             );
 
             navigateTo("loginSection");
@@ -5126,7 +5126,7 @@ onClick("exportDataBtn", function() {
 
     URL.revokeObjectURL(url);
 
-    alert("تم تصدير النسخة الاحتياطية.");
+    showBarberBookPopup("تم تصدير النسخة الاحتياطية.", "success");
 
 });
 
@@ -5177,7 +5177,7 @@ if (importFileInput) {
                 );
             }
 
-            const confirmed = confirm(
+            const confirmed = await showBarberBookConfirmation(
                 "Your current offline clients and appointments will be replaced by this backup. Continue?"
             );
 
@@ -5209,15 +5209,16 @@ if (importFileInput) {
             renderDashboard();
             updateAppointmentClientOptions();
 
-            alert("Backup restored successfully!");
+            showBarberBookPopup("Backup restored successfully!", "success");
 
         } catch (error) {
 
             console.error("Backup import error:", error);
 
-            alert(
-                error.message || "An error occurred while importing the backup."
-            );
+            showBarberBookPopup(
+    error.message || "An error occurred while importing the backup.",
+    "error"
+);
 
         } finally {
 
@@ -5363,6 +5364,165 @@ document.addEventListener("DOMContentLoaded", function() {
     initializeApplication();
 });
 
+   function showBarberBookPopup(message, type = "success") {
+    const popup = document.createElement("div");
+
+    popup.textContent = message;
+    popup.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: ${type === "success" ? "#2563eb" : "#dc2626"};
+        color: white;
+        padding: 15px 24px;
+        border-radius: 12px;
+        z-index: 99999;
+        font-size: 15px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    `;
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => {
+        popup.remove();
+    }, 3000);
+   }
+
+   function showBarberBookConfirmation(message) {
+    return showCustomConfirmation(message);
+   }
+
+   function showCustomConfirmation(message) {
+    return new Promise((resolve) => {
+
+        const overlay = document.createElement("div");
+
+        overlay.style.cssText = `
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100000;
+        `;
+
+        const dialog = document.createElement("div");
+
+        dialog.style.cssText = `
+            width: 100%;
+            max-width: 380px;
+            background: #1e1e1e;
+            border: 1px solid #2563eb;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+        `;
+
+        const title = document.createElement("h3");
+        title.textContent = "تأكيد الإجراء / Confirm Action";
+        title.style.cssText = `
+            color: #60a5fa;
+            font-size: 19px;
+            margin-bottom: 18px;
+        `;
+
+        const messageText = document.createElement("p");
+        messageText.textContent = message;
+        messageText.style.cssText = `
+            color: white;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        `;
+
+        const buttons = document.createElement("div");
+        buttons.style.cssText = `
+            display: flex;
+            gap: 12px;
+        `;
+
+        const cancelButton = document.createElement("button");
+        cancelButton.textContent = "إلغاء / Cancel";
+        cancelButton.style.cssText = `
+            flex: 1;
+            padding: 13px 8px;
+            border: 1px solid #dc2626;
+            border-radius: 9px;
+            background: transparent;
+            color: #f87171;
+            font-size: 14px;
+            font-weight: bold;
+        `;
+
+        const confirmButton = document.createElement("button");
+        confirmButton.textContent = "تأكيد / Confirm";
+        confirmButton.style.cssText = `
+            flex: 1;
+            padding: 13px 8px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        `;
+
+        let finished = false;
+
+        function closeConfirmation(result) {
+            if (finished) return;
+
+            finished = true;
+
+            document.removeEventListener("keydown", handleEscape);
+
+            overlay.remove();
+
+            resolve(result);
+        }
+
+        function handleEscape(event) {
+            if (event.key === "Escape") {
+                closeConfirmation(false);
+            }
+        }
+
+        cancelButton.addEventListener("click", () => {
+            closeConfirmation(false);
+        });
+
+        confirmButton.addEventListener("click", () => {
+            closeConfirmation(true);
+        });
+
+        overlay.addEventListener("click", (event) => {
+            if (event.target === overlay) {
+                closeConfirmation(false);
+            }
+        });
+
+        buttons.appendChild(cancelButton);
+        buttons.appendChild(confirmButton);
+
+        dialog.appendChild(title);
+        dialog.appendChild(messageText);
+        dialog.appendChild(buttons);
+
+        overlay.appendChild(dialog);
+
+        document.body.appendChild(overlay);
+
+        document.addEventListener("keydown", handleEscape);
+
+        cancelButton.focus();
+
+    });
+   }
 
 </script>
 </body>
