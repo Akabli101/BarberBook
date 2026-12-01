@@ -3934,16 +3934,9 @@ function getAppointmentStatusLabel(status) {
 
 function renderAppointments() {
 
-    const container = getElement("appointmentsList");
+   const today = todayDate();
 
-    if (!container) return;
-
-    const filter = getValue("appointmentsFilter") || "all";
-
-    
-    const today = todayDate();
-
-    const todayItems = appointments
+   const todayItems = appointments
         .filter(function(item) {
             return item.appointment_date === today &&
                 item.status !== "cancelled";
@@ -3958,7 +3951,16 @@ function renderAppointments() {
         todayItems
     );
 
+    const container = getElement("appointmentsList");
 
+    if (!container) return;
+
+    const filter = getValue("appointmentsFilter") || "all";
+
+    
+    const today = todayDate();
+
+   
     let filteredAppointments = [...appointments];
 
     if (filter === "today") {
