@@ -4885,6 +4885,16 @@ onClick("loginButton", async function() {
 
         let barberProfile = profile;
 
+       if (
+    barberProfile?.display_name === "Barber" &&
+    user.user_metadata?.display_name
+) {
+    barberProfile = {
+        ...barberProfile,
+        display_name: user.user_metadata.display_name
+    };
+       }
+
         if (!barberProfile) {
 
             barberProfile = {
@@ -5352,6 +5362,15 @@ if (supabaseClient) {
         }
 
     });
+
+   if (
+    currentBarber.display_name === "Barber" &&
+    user.user_metadata?.display_name
+) {
+    currentBarber = {
+        ...currentBarber,
+        display_name: user.user_metadata.display_name
+    };
 
 }
 
