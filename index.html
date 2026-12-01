@@ -5389,6 +5389,13 @@ document.addEventListener("DOMContentLoaded", function() {
     }, 3000);
    }
 
+   function showBarberBookConfirmation(message) {
+    return new Promise((resolve) => {
+        const confirmed = window.confirm(message);
+        resolve(confirmed);
+    });
+   }
+
 </script>
 </body>
 </html>
