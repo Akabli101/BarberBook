@@ -314,19 +314,17 @@ select option {
 
 }
 
+
 .welcome-logo {
-
-    color: var(--gold);
-
-    font-size: 43px;
-
-    font-weight: bold;
-
-    letter-spacing: 2px;
-
-    margin-bottom: 12px;
-
+    display: block;
+    width: min(78vw, 280px);
+    max-height: 30vh;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 24px;
+    flex-shrink: 0;
 }
+   
 
 .welcome-description {
 
@@ -1137,11 +1135,11 @@ select option {
 
 @media (max-width: 360px) {
 
+    
     .welcome-logo {
-
-        font-size: 34px;
-
+        width: min(72vw, 240px);
     }
+
 
     .dashboard-brand {
 
@@ -2363,13 +2361,17 @@ button,
 <div id="welcomeScreen"
 class="app-screen welcome-screen">
 
-    <div class="welcome-logo">
-        BarberBook
-    </div>
-
+    
     <p class="welcome-description">
         إدارة مواعيدك بسهولة واحترافية
     </p>
+
+    <img
+        class="welcome-logo"
+        src="barberbook-logo.webp"
+        alt="BarberBook Logo"
+    >
+
 
     <button
         id="getStartedBtn"
