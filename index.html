@@ -822,9 +822,6 @@ select option {
     top: -18px;
 }
 
-#dashboardScreen .upcoming-appointments-heading {
-    margin-top: 18px;
-}
 
 .dashboard-card {
 
@@ -2601,20 +2598,26 @@ class="app-screen account-screen">
 
         </div>
 
+        
         <!-- TODAY'S APPOINTMENTS -->
-        <div class="section-heading upcoming-appointments-heading">
-    <h2>المواعيد القادمة</h2>
-        </div>
-       
+        <div class="section-heading today-appointments-heading">
             <h2>مواعيد اليوم</h2>
-            <button id="viewAllAppointmentsBtn" class="text-btn" type="button">
+
+            <button
+                id="viewAllAppointmentsBtn"
+                class="text-btn"
+                type="button"
+            >
                 عرض الكل
             </button>
         </div>
 
         <div id="todayAppointments" class="list-container">
-            <p class="empty-state">لا توجد مواعيد لليوم.</p>
+            <p class="empty-state">
+                لا توجد مواعيد لليوم.
+            </p>
         </div>
+
 
         <!-- UPCOMING APPOINTMENTS -->
         <div class="section-heading">
@@ -3937,7 +3940,24 @@ function renderAppointments() {
 
     const filter = getValue("appointmentsFilter") || "all";
 
+    
     const today = todayDate();
+
+    const todayItems = appointments
+        .filter(function(item) {
+            return item.appointment_date === today &&
+                item.status !== "cancelled";
+        })
+        .sort(function(a, b) {
+            return (a.appointment_time || "")
+                .localeCompare(b.appointment_time || "");
+        });
+
+    displayDashboardAppointments(
+        "todayAppointments",
+        todayItems
+    );
+
 
     let filteredAppointments = [...appointments];
 
