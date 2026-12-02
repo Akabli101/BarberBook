@@ -3163,6 +3163,8 @@ const STORAGE_KEYS = {
     clients: "barberbook_clients",
     appointments: "barberbook_appointments",
     mode: "barberbook_mode",
+    offlineBarber: "barberbook_offline_barber",
+    onlineBarber: "barberbook_online_barber",
     barber: "barberbook_barber"
 };
 
@@ -3171,9 +3173,31 @@ let appMode = localStorage.getItem(STORAGE_KEYS.mode) || null;
 let currentBarber = null;
 
 try {
-    currentBarber = JSON.parse(
+    // Migrate an existing profile from the old shared storage key
+    const oldBarber = JSON.parse(
         localStorage.getItem(STORAGE_KEYS.barber) || "null"
     );
+
+    if (oldBarber) {
+        const newKey = oldBarber.id === "offline-user"
+            ? STORAGE_KEYS.offlineBarber
+            : STORAGE_KEYS.onlineBarber;
+
+        if (!localStorage.getItem(newKey)) {
+            localStorage.setItem(newKey, JSON.stringify(oldBarber));
+        }
+
+        localStorage.removeItem(STORAGE_KEYS.barber);
+    }
+
+    const activeBarberKey = appMode === "offline"
+        ? STORAGE_KEYS.offlineBarber
+        : STORAGE_KEYS.onlineBarber;
+
+    currentBarber = JSON.parse(
+        localStorage.getItem(activeBarberKey) || "null"
+    );
+
 } catch (error) {
     currentBarber = null;
 }
@@ -3518,11 +3542,20 @@ function saveLocalAppointments() {
     );
 }
 
-function saveLocalBarber(barber) {
+function saveOfflineBarber(barber) {
     currentBarber = barber;
 
     localStorage.setItem(
-        STORAGE_KEYS.barber,
+        STORAGE_KEYS.offlineBarber,
+        JSON.stringify(barber)
+    );
+}
+
+function saveOnlineBarber(barber) {
+    currentBarber = barber;
+
+    localStorage.setItem(
+        STORAGE_KEYS.onlineBarber,
         JSON.stringify(barber)
     );
 }
@@ -3538,10 +3571,19 @@ function saveAppMode(mode) {
    
 function setupOfflineBarber() {
 
-    const savedUsername =
-        currentBarber?.id === "offline-user"
-            ? currentBarber.display_name
-            : "";
+    const offlineBarber = JSON.parse(
+    localStorage.getItem(STORAGE_KEYS.offlineBarber) || "null"
+);
+
+const savedUsername =
+    offlineBarber?.id === "offline-user"
+        ? offlineBarber.display_name
+        : "";
+
+if (savedUsername && savedUsername !== "Barber") {
+    currentBarber = offlineBarber;
+    return Promise.resolve(true);
+}
 
     if (savedUsername && savedUsername !== "Barber") {
         return Promise.resolve(true);
@@ -3608,7 +3650,7 @@ function setupOfflineBarber() {
                 return;
             }
 
-            saveLocalBarber({
+            saveOfflineBarber({
                 id: "offline-user",
                 display_name: username,
                 email: "Offline Account"
@@ -4636,7 +4678,7 @@ onClick("logoutBtn", async function() {
         appointments = [];
 
         // Remove cached online barber profile
-        localStorage.removeItem(STORAGE_KEYS.barber);
+        localStorage.removeItem(STORAGE_KEYS.onlineBarber);
 
         // Keep online mode selected
         saveAppMode("online");
@@ -4783,7 +4825,7 @@ onClick("createAccountBtn", async function() {
 
             if (profileError) throw profileError;
 
-            saveLocalBarber(profile);
+            saveOnlineBarber(profile);
 
             showBarberBookPopup("تم إنشاء حسابك بنجاح.", "success");
 
@@ -4903,7 +4945,7 @@ onClick("loginButton", async function() {
             if (insertError) throw insertError;
         }
 
-        saveLocalBarber(barberProfile);
+        saveOnlineBarber(barberProfile);
 
         saveAppMode("online");
 
@@ -5317,7 +5359,7 @@ if (appMode === "offline") {
     };
                }
 
-                saveLocalBarber(currentBarber);
+                saveOnlineBarber(currentBarber);
 
                 navigationHistory = ["dashboardScreen"];
 
