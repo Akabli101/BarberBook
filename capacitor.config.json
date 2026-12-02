@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.barberbook.app",
+  "appName": "BarberBook",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
