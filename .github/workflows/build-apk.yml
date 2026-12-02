@@ -1,5 +1,5 @@
 
-name: Build BarberBook APK
+name: Build BarberBook Android
 
 on:
   workflow_dispatch:
@@ -29,20 +29,33 @@ jobs:
       - name: Prepare web files
         run: npm run build
 
-      - name: Generate Android project
+      - name: Prepare logo for Android
         run: |
-          npx cap add android
-          npx cap sync android
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p assets
+          magick barberbook-logo.webp -resize 1024x1024 -gravity center -background transparent -extent 1024x1024 assets/logo.png
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Generate Android app icons
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#ffffff'
+
+      - name: Sync Android project
+        run: npx cap sync android
 
       - name: Build APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cd ..
+          cp android/app/build/outputs/apk/debug/app-debug.apk BarberBook.apk
 
-      - name: Upload APK
+      - name: Upload BarberBook APK
         uses: actions/upload-artifact@v4
         with:
-          name: BarberBook-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: BarberBook-Android
+          path: BarberBook.apk
           
